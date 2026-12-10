@@ -1,0 +1,110 @@
+# Posts Reader
+
+Original assignment: [SPEC-EN.md](SPEC-EN.md) (English), [SPEC-RU.md](SPEC-RU.md) (Russian).
+
+## Goal
+
+Next.js (latest stable, App Router, TypeScript) site that reads data from https://jsonplaceholder.typicode.com/.
+
+Endpoints used:
+
+- `GET /posts` (with `_start` and `_limit`)
+- `GET /posts/{id}`
+- `GET /posts/{id}/comments`
+- `POST /posts/{id}/comments`
+
+## Pages
+
+| URL | Content |
+| --- | --- |
+| `/` | 12 posts with snippets, Show More button (+12) |
+| `/post-{id}` | full post text, button to comments |
+| `/post-{id}-comments` | comment list and submit form |
+
+## Decisions
+
+- Next.js `next@latest` (16.x), version pinned in `package.json`.
+- Non-standard routing via `rewrites` in `next.config.ts`:
+  - `/post-:id(\d+)` → `/posts/:id`
+  - `/post-:id(\d+)-comments` → `/posts/:id/comments`
+  - Internal routes live in `app/posts/[id]/...`; UI links are built only by the `routes.ts` helper.
+  - `proxy.ts` is not used: it is overkill for two static URL patterns.
+- `/users` is not used (not in the assignment).
+- UI: shadcn/ui + Tailwind, default minimal style.
+- Structure: `src/` directory.
+- Show More: Server Action.
+- Comment submit: no optimistic UI (`useOptimistic`). We want to show the request pending state to the user; also a personal preference. The comment appears after the server responds.
+- Package manager: pnpm (via corepack in Dockerfile), Node LTS.
+- Language: the assignment does not specify one. UI is Russian by default (the assignment is in Russian); code, comments, identifiers and the final README are English.
+- Delivery: public GitHub repository `posts-reader-front`, plus a live demo on Vercel (link in the README) in addition to Docker.
+- Snippet length ~100 chars; comments in API order (newest at the bottom); form fields `name`, `email`, `body`.
+
+## Priorities
+
+### Must
+
+- [ ] Latest Next.js, App Router, TypeScript strict
+- [ ] Routing `/post-{id}` and `/post-{id}-comments` via rewrites
+- [ ] `routes.ts` link helper, no hand-written paths in components
+- [ ] Home: 12 posts, short snippets
+- [ ] Show More: loads next 12; hidden after the last batch (100 posts total); double-click guard
+- [ ] Post page: full text, button to comments
+- [ ] Comments page: list and form (name, email, body)
+- [ ] New comment is visible right after submit (jsonplaceholder does not persist it)
+- [ ] 404 for invalid ids (`0`, `101`, `abc`, `007`)
+- [ ] Loading and error states (`loading.tsx`, `error.tsx`, `not-found.tsx`)
+- [ ] Dockerfile: multi-stage, `output: 'standalone'`, one-command run
+- [ ] README with run instructions and decisions, `.dockerignore`, `.gitignore`
+
+### Should
+
+- [ ] Responsive UI
+- [ ] Form validation (zod): trim, email, length limits, errors under fields
+- [ ] Server Action for submit with a visible pending state (spinner, disabled form); no optimistic UI
+- [ ] zod validation of API responses
+- [ ] Fetch wrapper: timeout, `ApiError`, `API_BASE_URL` read from a single env file
+- [ ] Security headers in `next.config.ts`
+- [ ] Internal `/posts/5` returns 404 or redirects to `/post-5`
+- [ ] Check post exists before fetching comments (API returns `[]` with 200 for missing posts)
+- [ ] `generateMetadata` for post and comments pages
+- [ ] Skeleton loading, clear network error messages
+- [ ] Accessibility: `aria-live` for new comment, focus management, keyboard
+- [ ] Docker: non-root user, healthcheck, `HOSTNAME=0.0.0.0`
+- [ ] ESLint and Prettier
+- [ ] Explicit `revalidate` for fetch
+
+### Nice
+
+- [ ] Vitest: `routes.ts`, API layer, validation
+- [ ] Playwright e2e: routing, Show More, comment submit
+- [ ] GitHub Actions CI (lint, typecheck, test, docker build)
+- [ ] Show More state in URL (`?page=`) so "back" keeps the list
+- [ ] Submitted comments saved in localStorage and merged into GET
+- [ ] `docker-compose.yml`
+- [ ] English UI with localization (i18n) and a language switcher; Russian stays the default
+- [ ] Dark theme
+- [ ] Breadcrumbs
+- [ ] Previous/next post navigation
+- [ ] Streaming via Suspense with separate boundaries for post and comments
+
+## Risks and edge cases
+
+- POST is not persisted (fake id 501); the comment is gone after reload.
+- Docker build without network fails if pages are statically generated: use dynamic rendering or try/catch.
+- Last batch of posts is incomplete (96 + 4).
+- Double form submit and double Show More click.
+- Non-standard ids like `/post-007`.
+- Docker: `public` and `.next/static` must be copied into the runner stage.
+
+## Work plan
+
+1. Scaffold: Next, TS strict, UI library, `Post` and `Comment` types
+2. API layer `src/lib/api.ts` with error handling
+3. Routing (rewrites) and `routes.ts`
+4. Home and Show More
+5. Post page
+6. Comments page and form
+7. loading, error, not-found, metadata
+8. Dockerfile and build check
+9. Should and Nice as time allows
+10. Final README, clean check (`docker build && docker run`)
