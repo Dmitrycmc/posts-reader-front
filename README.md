@@ -43,7 +43,7 @@ Endpoints used:
 
 ### Must
 
-- [ ] Latest Next.js, App Router, TypeScript strict
+- [x] Latest Next.js, App Router, TypeScript strict
 - [ ] Routing `/post-{id}` and `/post-{id}-comments` via rewrites
 - [ ] `routes.ts` link helper, no hand-written paths in components
 - [ ] Home: 12 posts, short snippets
