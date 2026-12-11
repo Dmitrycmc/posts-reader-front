@@ -1,0 +1,11 @@
+node_modules
+.next
+coverage
+public
+pnpm-lock.yaml
+README.md
+SPEC-*.md
+PLAN.md
+CLAUDE.md
+AGENTS.md
+next-env.d.ts
