@@ -56,7 +56,7 @@ export function PostsList({ initialPosts, initialHasMore }: PostsListProps) {
       )}
       {hasMore && (
         <div className="mt-6 flex justify-center">
-          <Button onClick={handleShowMore} disabled={isPending}>
+          <Button onClick={handleShowMore} loading={isPending}>
             {isPending ? ru.posts.loading : ru.posts.showMore}
           </Button>
         </div>
