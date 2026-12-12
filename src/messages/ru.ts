@@ -14,6 +14,11 @@ export const ru = {
   post: {
     commentsLink: "Комментарии",
   },
+  comments: {
+    heading: "Комментарии",
+    empty: "Комментариев пока нет",
+    backToPost: "К посту",
+  },
   error: {
     title: "Что-то пошло не так",
     message:
