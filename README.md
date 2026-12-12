@@ -21,14 +21,23 @@ Endpoints used:
 | `/post-{id}` | full post text, button to comments |
 | `/post-{id}-comments` | comment list and submit form |
 
+## Custom routing
+
+`/post-{id}` and `/post-{id}-comments` cannot be expressed with the file-system router, so they are mapped onto ordinary App Router pages with rewrites: [`next.config.ts`, `rewrites()`](next.config.ts#L19-L32).
+
+| Public URL | Internal route |
+| --- | --- |
+| `/post-{id}` | [`src/app/posts/[id]/page.tsx`](src/app/posts/%5Bid%5D/page.tsx) |
+| `/post-{id}-comments` | [`src/app/posts/[id]/comments/page.tsx`](src/app/posts/%5Bid%5D/comments/page.tsx) |
+
+The standard file-system URLs are closed: a `beforeFiles` rule sends every direct `/posts/...` request to a nonexistent path, so `/posts/5` answers 404. The rule sees only the incoming URL, so the internal path produced by the public rewrites is not affected.
+
+Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is validated in code by [`parsePostId`](src/lib/post-id.ts). The URL format is defined both in `next.config.ts` and in `routes.ts`, keep them in sync.
+
 ## Decisions
 
 - Next.js `next@latest` (16.x), version pinned in `package.json`.
-- Non-standard routing via `rewrites` in `next.config.ts`:
-  - `/post-:id(\d+)` → `/posts/:id`
-  - `/post-:id(\d+)-comments` → `/posts/:id/comments`
-  - Internal routes live in `app/posts/[id]/...`; UI links are built only by the `routes.ts` helper.
-  - `proxy.ts` is not used: it is overkill for two static URL patterns.
+- Non-standard URLs are built with `rewrites` in `next.config.ts`, see [Custom routing](#custom-routing). `proxy.ts` is not used: it is overkill for two static URL patterns.
 - `/users` is not used (not in the assignment).
 - UI: shadcn/ui + Tailwind, default minimal style.
 - Structure: `src/` directory.
