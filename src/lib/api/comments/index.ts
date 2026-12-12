@@ -1,8 +1,8 @@
 import { cache } from "react";
 import { z } from "zod";
 
+import { commentSchema, createdCommentSchema } from "@/lib/api/comments/schema";
 import { httpRequest } from "@/lib/api/http";
-import { commentSchema, createdCommentSchema } from "@/lib/schemas";
 import type { Comment, CreatedComment, NewComment } from "@/types/api";
 
 const commentsSchema = z.array(commentSchema);

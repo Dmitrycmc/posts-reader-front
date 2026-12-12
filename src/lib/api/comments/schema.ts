@@ -1,13 +1,6 @@
 import { z } from "zod";
 
-import type { Comment, CreatedComment, Post } from "@/types/api";
-
-export const postSchema: z.ZodType<Post> = z.object({
-  userId: z.number(),
-  id: z.number(),
-  title: z.string(),
-  body: z.string(),
-});
+import type { Comment, CreatedComment } from "@/types/api";
 
 export const commentSchema: z.ZodType<Comment> = z.object({
   postId: z.number(),

@@ -1,14 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { commentSchema, createdCommentSchema, postSchema } from "@/lib/schemas";
-
-const postFixture = {
-  userId: 10,
-  id: 97,
-  title: "quas fugiat ut perspiciatis vero provident",
-  body: "eum non blanditiis soluta porro quibusdam voluptas\nvel voluptatem qui placeat dolores qui velit aut\nvel inventore aut cumque culpa explicabo aliquid at\nperspiciatis est et voluptatem dignissimos dolor itaque sit nam",
-};
+import { commentSchema, createdCommentSchema } from "@/lib/api/comments/schema";
 
 const commentFixture = {
   postId: 1,
@@ -28,10 +21,6 @@ const createdCommentFixture = {
 
 describe("response schemas", () => {
   describe("real jsonplaceholder fixtures", () => {
-    it("parses a post", () => {
-      expect(postSchema.parse(postFixture)).toEqual(postFixture);
-    });
-
     it("parses a comment", () => {
       expect(commentSchema.parse(commentFixture)).toEqual(commentFixture);
     });
@@ -44,11 +33,6 @@ describe("response schemas", () => {
   });
 
   describe("missing required field", () => {
-    it("rejects a post without title", () => {
-      const { title: _title, ...rest } = postFixture;
-      expect(postSchema.safeParse(rest).success).toBe(false);
-    });
-
     it("rejects a comment without email", () => {
       const { email: _email, ...rest } = commentFixture;
       expect(commentSchema.safeParse(rest).success).toBe(false);
@@ -61,12 +45,6 @@ describe("response schemas", () => {
   });
 
   describe("wrong type", () => {
-    it("rejects a post with string id", () => {
-      expect(postSchema.safeParse({ ...postFixture, id: "97" }).success).toBe(
-        false,
-      );
-    });
-
     it("rejects a comment with string postId", () => {
       expect(
         commentSchema.safeParse({ ...commentFixture, postId: "1" }).success,
@@ -82,11 +60,6 @@ describe("response schemas", () => {
   });
 
   describe("arrays", () => {
-    it("parses an array of posts", () => {
-      const list = [postFixture, { ...postFixture, id: 98 }];
-      expect(z.array(postSchema).parse(list)).toEqual(list);
-    });
-
     it("parses an array of comments", () => {
       const list = [commentFixture, { ...commentFixture, id: 2 }];
       expect(z.array(commentSchema).parse(list)).toEqual(list);

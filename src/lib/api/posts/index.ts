@@ -2,7 +2,7 @@ import { cache } from "react";
 import { z } from "zod";
 
 import { ApiError, httpRequest } from "@/lib/api/http";
-import { postSchema } from "@/lib/schemas";
+import { postSchema } from "@/lib/api/posts/schema";
 import type { Post } from "@/types/api";
 
 const STATUS_NOT_FOUND = 404;

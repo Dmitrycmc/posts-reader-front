@@ -6,7 +6,7 @@ import {
   COMMENT_EMAIL_MAX_LENGTH,
   COMMENT_NAME_MAX_LENGTH,
   commentFormSchema,
-} from "@/lib/comment-schema";
+} from "@/lib/comment-form-schema";
 import { ru } from "@/messages/ru";
 import type { NewComment } from "@/types/api";
 
