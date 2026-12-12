@@ -2,7 +2,6 @@
 
 import { getPosts } from "@/lib/api/posts";
 import { POSTS_PAGE_SIZE } from "@/lib/constants";
-import { MAX_POST_ID } from "@/lib/post-id";
 import type { Post } from "@/types/api";
 
 const MIN_OFFSET = 0;
@@ -12,11 +11,7 @@ const LOOKAHEAD_COUNT = 1;
 export async function loadMorePosts(
   offset: number,
 ): Promise<{ posts: Post[]; hasMore: boolean }> {
-  if (
-    !Number.isInteger(offset) ||
-    offset < MIN_OFFSET ||
-    offset >= MAX_POST_ID
-  ) {
+  if (!Number.isSafeInteger(offset) || offset < MIN_OFFSET) {
     throw new Error("Invalid offset");
   }
 

@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { loadMorePosts } from "@/app/actions/posts";
 import { getPosts } from "@/lib/api/posts";
 import { POSTS_PAGE_SIZE } from "@/lib/constants";
-import { MAX_POST_ID } from "@/lib/post-id";
 import type { Post } from "@/types/api";
 
 vi.mock("@/lib/api/posts");
@@ -12,17 +11,16 @@ const SHORT_BATCH_SIZE = 4;
 const LOOKAHEAD_BATCH_SIZE = POSTS_PAGE_SIZE + 1;
 const EMPTY_BATCH_SIZE = 0;
 const MIN_OFFSET = 0;
-const MAX_OFFSET = MAX_POST_ID - 1;
+const MAX_OFFSET = Number.MAX_SAFE_INTEGER;
 const NEXT_PAGE_OFFSET = POSTS_PAGE_SIZE;
 const NEGATIVE_OFFSET = -1;
 const FRACTIONAL_OFFSET = 1.5;
-const OFFSET_ABOVE_MAX = MAX_POST_ID + 1;
+const UNSAFE_OFFSET = Number.MAX_SAFE_INTEGER + 1;
 const INVALID_OFFSETS = [
   NEGATIVE_OFFSET,
   FRACTIONAL_OFFSET,
   Number.NaN,
-  MAX_POST_ID,
-  OFFSET_ABOVE_MAX,
+  UNSAFE_OFFSET,
   Number.POSITIVE_INFINITY,
 ];
 
