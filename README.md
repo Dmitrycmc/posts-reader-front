@@ -92,6 +92,7 @@ Endpoints used:
 - POST is not persisted (fake id 501); the comment is gone after reload.
 - Docker build without network fails if pages are statically generated: use dynamic rendering or try/catch.
 - Last batch of posts is incomplete (96 + 4).
+- Known limitation: Show More paginates by offset (`_start`, `_limit`). If posts were added or removed upstream between two loads, a post could appear twice or be skipped. jsonplaceholder data is static, so this does not happen here; a fix would need cursor pagination (not supported by the API) or an offset counter plus deduplication by `id`.
 - Double form submit and double Show More click.
 - Non-standard ids like `/post-007`.
 - Docker: `public` and `.next/static` must be copied into the runner stage.
