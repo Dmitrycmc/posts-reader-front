@@ -54,15 +54,15 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 ### Must
 
 - [x] Latest Next.js, App Router, TypeScript strict
-- [ ] Routing `/post-{id}` and `/post-{id}-comments` via rewrites
-- [ ] `routes.ts` link helper, no hand-written paths in components
-- [ ] Home: 12 posts, short snippets
-- [ ] Show More: loads next 12; hidden after the last batch (100 posts total); double-click guard
-- [ ] Post page: full text, button to comments
+- [x] Routing `/post-{id}` and `/post-{id}-comments` via rewrites
+- [x] `routes.ts` link helper, no hand-written paths in components
+- [x] Home: 12 posts, short snippets
+- [x] Show More: loads next 12; hidden after the last batch (100 posts total); double-click guard
+- [x] Post page: full text, button to comments
 - [ ] Comments page: list and form (name, email, body)
 - [ ] New comment is visible right after submit (jsonplaceholder does not persist it)
-- [ ] 404 for invalid ids (`0`, `101`, `abc`, `007`)
-- [ ] Error and not-found states (`error.tsx`, `not-found.tsx`); no `loading.tsx`, see Decisions
+- [x] 404 for invalid ids (`0`, `101`, `abc`, `007`)
+- [x] Error and not-found states (`error.tsx`, `not-found.tsx`); no `loading.tsx`, see Decisions
 - [ ] Dockerfile: multi-stage, `output: 'standalone'`, one-command run
 - [ ] README with run instructions and decisions, `.dockerignore`, `.gitignore`
 
@@ -71,17 +71,17 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 - [ ] Responsive UI
 - [ ] Form validation (zod): trim, email, length limits, errors under fields
 - [ ] Server Action for submit with a visible pending state (spinner, disabled form); no optimistic UI
-- [ ] zod validation of API responses
-- [ ] Fetch wrapper: timeout, `ApiError`, `API_BASE_URL` read from a single env file
+- [x] zod validation of API responses
+- [x] Fetch wrapper: timeout, `ApiError`, `API_BASE_URL` read from a single env file
 - [ ] Security headers in `next.config.ts`
-- [ ] Internal `/posts/5` returns 404 or redirects to `/post-5`
-- [ ] Check post exists before fetching comments (API returns `[]` with 200 for missing posts)
+- [x] Internal `/posts/5` returns 404 or redirects to `/post-5`
+- [x] Check post exists before fetching comments (API returns `[]` with 200 for missing posts)
 - [ ] `generateMetadata` for post and comments pages
-- [ ] Clear network error messages
+- [x] Clear network error messages
 - [ ] Accessibility: `aria-live` for new comment, focus management, keyboard
 - [ ] Docker: non-root user, healthcheck, `HOSTNAME=0.0.0.0`
-- [ ] ESLint and Prettier
-- [ ] Explicit `revalidate` for fetch
+- [x] ESLint and Prettier
+- [x] Explicit `revalidate` for fetch
 
 ### Nice
 
@@ -111,12 +111,12 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 ## Work plan
 
 1. Scaffold: Next, TS strict, UI library, `Post` and `Comment` types
-2. API layer `src/lib/api.ts` with error handling
+2. API layer `src/lib/api/` with error handling
 3. Routing (rewrites) and `routes.ts`
 4. Home and Show More
 5. Post page
 6. Comments page and form
-7. loading, error, not-found, metadata
+7. error, not-found, metadata
 8. Dockerfile and build check
 9. Should and Nice as time allows
 10. Final README, clean check (`docker build && docker run`)
