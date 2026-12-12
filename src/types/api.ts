@@ -15,6 +15,8 @@ export type Comment = {
   body: string;
 };
 
+export type NewComment = { name: string; email: string; body: string };
+
 // POST /posts/{id}/comments response: postId is a string, id is always 501.
 export type CreatedComment = {
   name: string;
