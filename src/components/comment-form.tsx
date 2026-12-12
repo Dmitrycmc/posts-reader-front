@@ -1,0 +1,122 @@
+"use client";
+
+import type { ReactNode } from "react";
+
+import type { SubmitCommentState } from "@/app/actions/comments";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  COMMENT_BODY_MAX_LENGTH,
+  COMMENT_EMAIL_MAX_LENGTH,
+  COMMENT_NAME_MAX_LENGTH,
+} from "@/lib/api/comments/form-schema";
+import { ru } from "@/messages/ru";
+import type { NewComment } from "@/types/api";
+
+type FieldName = keyof NewComment;
+
+type CommentFormProps = {
+  state: SubmitCommentState;
+  formAction: (formData: FormData) => void;
+  isPending: boolean;
+};
+
+const getFieldId = (name: FieldName) => `comment-${name}`;
+const getErrorId = (name: FieldName) => `${getFieldId(name)}-error`;
+
+function Field({
+  name,
+  label,
+  error,
+  children,
+}: {
+  name: FieldName;
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={getFieldId(name)} className="text-sm font-medium">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={getErrorId(name)} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function CommentForm({
+  state,
+  formAction,
+  isPending,
+}: CommentFormProps) {
+  const fieldErrors = state.status === "invalid" ? state.fieldErrors : {};
+  const values =
+    state.status === "invalid" || state.status === "failed"
+      ? state.values
+      : undefined;
+
+  // React resets the form after the action, so typed values come back as defaults.
+  const getFieldProps = (name: FieldName) => ({
+    id: getFieldId(name),
+    name,
+    defaultValue: values?.[name] ?? "",
+    "aria-invalid": Boolean(fieldErrors[name]),
+    "aria-describedby": fieldErrors[name] ? getErrorId(name) : undefined,
+  });
+
+  return (
+    <form action={formAction} noValidate>
+      <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
+        <Field
+          name="name"
+          label={ru.commentForm.nameLabel}
+          error={fieldErrors.name}
+        >
+          <Input
+            {...getFieldProps("name")}
+            autoComplete="name"
+            maxLength={COMMENT_NAME_MAX_LENGTH}
+          />
+        </Field>
+        <Field
+          name="email"
+          label={ru.commentForm.emailLabel}
+          error={fieldErrors.email}
+        >
+          <Input
+            {...getFieldProps("email")}
+            type="email"
+            autoComplete="email"
+            maxLength={COMMENT_EMAIL_MAX_LENGTH}
+          />
+        </Field>
+        <Field
+          name="body"
+          label={ru.commentForm.bodyLabel}
+          error={fieldErrors.body}
+        >
+          <Textarea
+            {...getFieldProps("body")}
+            autoComplete="off"
+            maxLength={COMMENT_BODY_MAX_LENGTH}
+          />
+        </Field>
+        {state.status === "failed" && (
+          <p role="alert" className="text-destructive">
+            {ru.commentForm.submitError}
+          </p>
+        )}
+        <Button type="submit" loading={isPending} className="self-start">
+          {isPending ? ru.commentForm.submitting : ru.commentForm.submit}
+        </Button>
+      </fieldset>
+    </form>
+  );
+}

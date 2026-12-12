@@ -18,8 +18,17 @@ export const ru = {
     heading: "Комментарии",
     empty: "Комментариев пока нет",
     backToPost: "К посту",
+    added: (total: number) =>
+      `Комментарий добавлен. Всего комментариев: ${total}`,
   },
   commentForm: {
+    heading: "Добавить комментарий",
+    nameLabel: "Имя",
+    emailLabel: "Email",
+    bodyLabel: "Комментарий",
+    submit: "Отправить",
+    submitting: "Отправка…",
+    submitError: "Не удалось отправить комментарий. Попробуйте ещё раз.",
     errors: {
       required: "Заполните поле",
       invalidEmail: "Введите корректный email",

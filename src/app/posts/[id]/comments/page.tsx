@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { CommentList } from "@/components/comment-list";
+import { CommentsSection } from "@/components/comments-section";
 import { buttonVariants } from "@/components/ui/button";
 import { getComments } from "@/lib/api/comments";
 import { getPost } from "@/lib/api/posts";
@@ -34,7 +34,7 @@ export default async function CommentsPage({
       >
         {ru.comments.backToPost}
       </Link>
-      <CommentList comments={comments} />
+      <CommentsSection postId={post.id} initialComments={comments} />
     </main>
   );
 }

@@ -17,7 +17,6 @@ export type SubmitCommentState =
 
 export async function submitComment(
   postId: number,
-  prevState: SubmitCommentState,
   formData: FormData,
 ): Promise<SubmitCommentState> {
   const values: NewComment = {
