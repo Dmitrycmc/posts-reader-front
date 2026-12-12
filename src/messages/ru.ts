@@ -1,0 +1,9 @@
+export const ru = {
+  site: {
+    title: "Posts Reader",
+    description: "Читайте посты и комментарии к ним.",
+    homeLink: "На главную",
+  },
+} as const;
+
+export type Messages = typeof ru;
