@@ -11,6 +11,9 @@ export const ru = {
     loading: "Загрузка…",
     loadError: "Не удалось загрузить посты. Попробуйте ещё раз.",
   },
+  post: {
+    commentsLink: "Комментарии",
+  },
 } as const;
 
 export type Messages = typeof ru;
