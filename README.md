@@ -32,6 +32,7 @@ Endpoints used:
 - `/users` is not used (not in the assignment).
 - UI: shadcn/ui + Tailwind, default minimal style.
 - Structure: `src/` directory.
+- There is deliberately no `loading.tsx`: it starts streaming, which sends the 200 status before `notFound()` runs, so a missing post would answer 200 with a 404 page (documented Next.js behavior). An honest 404 status for invalid and missing ids was chosen over a loading skeleton.
 - Show More: Server Action.
 - Comment submit: no optimistic UI (`useOptimistic`). We want to show the request pending state to the user; also a personal preference. The comment appears after the server responds.
 - Package manager: pnpm (via corepack in Dockerfile), Node LTS.
@@ -52,7 +53,7 @@ Endpoints used:
 - [ ] Comments page: list and form (name, email, body)
 - [ ] New comment is visible right after submit (jsonplaceholder does not persist it)
 - [ ] 404 for invalid ids (`0`, `101`, `abc`, `007`)
-- [ ] Loading and error states (`loading.tsx`, `error.tsx`, `not-found.tsx`)
+- [ ] Error and not-found states (`error.tsx`, `not-found.tsx`); no `loading.tsx`, see Decisions
 - [ ] Dockerfile: multi-stage, `output: 'standalone'`, one-command run
 - [ ] README with run instructions and decisions, `.dockerignore`, `.gitignore`
 
@@ -67,7 +68,7 @@ Endpoints used:
 - [ ] Internal `/posts/5` returns 404 or redirects to `/post-5`
 - [ ] Check post exists before fetching comments (API returns `[]` with 200 for missing posts)
 - [ ] `generateMetadata` for post and comments pages
-- [ ] Skeleton loading, clear network error messages
+- [ ] Clear network error messages
 - [ ] Accessibility: `aria-live` for new comment, focus management, keyboard
 - [ ] Docker: non-root user, healthcheck, `HOSTNAME=0.0.0.0`
 - [ ] ESLint and Prettier
@@ -81,6 +82,7 @@ Endpoints used:
 - [ ] Show More state in URL (`?page=`) so "back" keeps the list
 - [ ] Submitted comments saved in localStorage and merged into GET
 - [ ] `docker-compose.yml`
+- [ ] Skeleton loading (costs the 404 status of missing posts, see Decisions)
 - [ ] English UI with localization (i18n) and a language switcher; Russian stays the default
 - [ ] Dark theme
 - [ ] Breadcrumbs

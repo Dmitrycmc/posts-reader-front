@@ -14,6 +14,18 @@ export const ru = {
   post: {
     commentsLink: "Комментарии",
   },
+  error: {
+    title: "Что-то пошло не так",
+    message:
+      "Не удалось загрузить данные. Проверьте соединение и попробуйте ещё раз.",
+    retryButton: "Попробовать снова",
+  },
+  notFound: {
+    title: "Страница не найдена",
+    message:
+      "Такой страницы нет. Возможно, она была удалена или адрес неверен.",
+    homeLink: "На главную",
+  },
 } as const;
 
 export type Messages = typeof ru;
