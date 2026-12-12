@@ -19,6 +19,13 @@ export const ru = {
     empty: "Комментариев пока нет",
     backToPost: "К посту",
   },
+  commentForm: {
+    errors: {
+      required: "Заполните поле",
+      invalidEmail: "Введите корректный email",
+      tooLong: (max: number) => `Не больше ${max} символов`,
+    },
+  },
   error: {
     title: "Что-то пошло не так",
     message:
