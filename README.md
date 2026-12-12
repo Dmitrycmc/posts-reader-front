@@ -104,6 +104,8 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 - Docker build without network fails if pages are statically generated: use dynamic rendering or try/catch.
 - Last batch of posts is incomplete (96 + 4).
 - Known limitation: Show More paginates by offset (`_start`, `_limit`). If posts were added or removed upstream between two loads, a post could appear twice or be skipped. jsonplaceholder data is static, so this does not happen here; a fix would need cursor pagination (not supported by the API) or an offset counter plus deduplication by `id`.
+- Known limitation: any well-formed email is accepted, nothing proves that it belongs to the author. A real service should confirm it, either with a code or a confirmation link sent to that address, or through sign-in with an equivalent email check.
+- Known limitation: the comment form requires JavaScript. The standard `submitComment.bind(null, postId)` with `useActionState` would also work without it, but in Next 16.5.1 a no-JavaScript POST of such a bound action hangs the server at 100% CPU, so the form calls the action through a client function instead. The root cause inside Next/React was not investigated.
 - Double form submit and double Show More click.
 - Non-standard ids like `/post-007`.
 - Docker: `public` and `.next/static` must be copied into the runner stage.
