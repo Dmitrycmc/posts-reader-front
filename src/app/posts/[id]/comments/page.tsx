@@ -1,13 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 import { CommentsSection } from "@/components/comments-section";
 import { buttonVariants } from "@/components/ui/button";
 import { getComments } from "@/lib/api/comments";
-import { getPost } from "@/lib/api/posts";
-import { parsePostId } from "@/lib/post-id";
+import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
 import { routes } from "@/lib/routes";
 import { ru } from "@/messages/ru";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const post = await getPostOrNotFound(id);
+
+  return { title: ru.comments.pageTitle(post.title) };
+}
 
 export default async function CommentsPage({
   params,
@@ -15,14 +25,10 @@ export default async function CommentsPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const postId = parsePostId(id);
-  if (postId === null) notFound();
-
   // The API returns [] with 200 for missing posts, so check existence first.
-  const post = await getPost(postId);
-  if (post === null) notFound();
+  const post = await getPostOrNotFound(id);
 
-  const comments = await getComments(postId);
+  const comments = await getComments(post.id);
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">

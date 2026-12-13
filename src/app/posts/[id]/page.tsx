@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
-import { getPost } from "@/lib/api/posts";
-import { parsePostId } from "@/lib/post-id";
+import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
 import { routes } from "@/lib/routes";
 import { ru } from "@/messages/ru";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const post = await getPostOrNotFound(id);
+
+  return { title: post.title };
+}
 
 export default async function PostPage({
   params,
@@ -13,11 +23,7 @@ export default async function PostPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const postId = parsePostId(id);
-  if (postId === null) notFound();
-
-  const post = await getPost(postId);
-  if (post === null) notFound();
+  const post = await getPostOrNotFound(id);
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">

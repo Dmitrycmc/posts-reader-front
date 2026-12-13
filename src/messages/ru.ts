@@ -16,6 +16,7 @@ export const ru = {
   },
   comments: {
     heading: "Комментарии",
+    pageTitle: (postTitle: string) => `Комментарии: ${postTitle}`,
     empty: "Комментариев пока нет",
     backToPost: "К посту",
     added: (total: number) =>
