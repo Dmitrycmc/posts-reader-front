@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import type { SubmitCommentState } from "@/app/actions/comments";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,9 @@ import { ru } from "@/messages/ru";
 import type { NewComment } from "@/types/api";
 
 type FieldName = keyof NewComment;
+
+// Visual order of the fields, used to pick the first invalid one.
+const FIELD_ORDER: FieldName[] = ["name", "email", "body"];
 
 type CommentFormProps = {
   state: SubmitCommentState;
@@ -62,6 +65,18 @@ export function CommentForm({
       ? state.values
       : undefined;
 
+  // Every submit yields a new state object, so identical errors refocus too.
+  // Waits for the pending state to end: a disabled field cannot take focus.
+  useEffect(() => {
+    if (isPending || state.status !== "invalid") {
+      return;
+    }
+    const invalidField = FIELD_ORDER.find((name) => state.fieldErrors[name]);
+    if (invalidField) {
+      document.getElementById(getFieldId(invalidField))?.focus();
+    }
+  }, [state, isPending]);
+
   // React resets the form after the action, so typed values come back as defaults.
   const getFieldProps = (name: FieldName) => ({
     id: getFieldId(name),
@@ -108,7 +123,8 @@ export function CommentForm({
             maxLength={COMMENT_BODY_MAX_LENGTH}
           />
         </Field>
-        {state.status === "failed" && (
+        {/* Unmounted while pending so a repeated failure is announced again. */}
+        {state.status === "failed" && !isPending && (
           <p role="alert" className="text-destructive">
             {ru.commentForm.submitError}
           </p>

@@ -7,6 +7,7 @@ import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
 import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
+import { readFormText } from "@/utils/read-form-text";
 
 const IDLE_STATE: SubmitCommentState = { status: "idle" };
 
@@ -24,8 +25,25 @@ export function CommentsSection({
   // A client function, not `submitComment.bind(null, postId)`: with the bound
   // Server Action, a POST without JavaScript hangs the Next 16.5.1 server.
   // The unused first parameter is the previous state passed by useActionState.
-  async function submit(_prevState: SubmitCommentState, formData: FormData) {
-    const result = await submitComment(postId, formData);
+  async function submit(
+    _prevState: SubmitCommentState,
+    formData: FormData,
+  ): Promise<SubmitCommentState> {
+    let result: SubmitCommentState;
+    try {
+      result = await submitComment(postId, formData);
+    } catch (error) {
+      // The call itself failed (e.g. network): keep the form and typed values.
+      console.error(error);
+      return {
+        status: "failed",
+        values: {
+          name: readFormText(formData, "name"),
+          email: readFormText(formData, "email"),
+          body: readFormText(formData, "body"),
+        },
+      };
+    }
     if (result.status === "success") {
       // State updates after an await must be wrapped in a new transition.
       startTransition(() => {
