@@ -5,6 +5,7 @@ const NOT_FOUND_PATH = "/_not-found-internal";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {
