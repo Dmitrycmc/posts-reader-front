@@ -7,7 +7,9 @@ import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
 import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
+import { nextId } from "@/utils/next-id";
 import { readFormText } from "@/utils/read-form-text";
+import { sortByIdDescending } from "@/utils/sort-by-id-descending";
 
 const IDLE_STATE: SubmitCommentState = { status: "idle" };
 
@@ -47,7 +49,11 @@ export function CommentsSection({
     if (result.status === "success") {
       // State updates after an await must be wrapped in a new transition.
       startTransition(() => {
-        setAddedComments((current) => [...current, result.comment]);
+        // The API answers every POST with the same id, so assign our own.
+        setAddedComments((current) => [
+          { ...result.comment, id: nextId([...initialComments, ...current]) },
+          ...current,
+        ]);
       });
     }
     return result;
@@ -55,26 +61,24 @@ export function CommentsSection({
 
   const [state, formAction, isPending] = useActionState(submit, IDLE_STATE);
 
-  const comments = [...initialComments, ...addedComments];
+  // Newest first: added comments are already in that order.
+  const comments = [...addedComments, ...sortByIdDescending(initialComments)];
 
   return (
     <>
-      <CommentList
-        comments={comments}
-        focusFromIndex={initialComments.length}
-      />
-      {/* The live region must exist before its text changes. */}
-      <p role="status" aria-live="polite" className="sr-only">
-        {addedComments.length > 0 && ru.comments.added(comments.length)}
-      </p>
-      <h2 className="mt-8 mb-4 text-xl font-semibold">
-        {ru.commentForm.heading}
-      </h2>
+      <h2 className="mb-4 text-xl font-semibold">{ru.commentForm.heading}</h2>
       <CommentForm
         state={state}
         formAction={formAction}
         isPending={isPending}
       />
+      {/* The live region must exist before its text changes. */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {addedComments.length > 0 && ru.comments.added(comments.length)}
+      </p>
+      <div className="mt-8">
+        <CommentList comments={comments} newCount={addedComments.length} />
+      </div>
     </>
   );
 }

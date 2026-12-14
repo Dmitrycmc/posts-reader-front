@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -38,6 +39,7 @@ export default async function CommentsPage({
         href={routes.post(post.id)}
         className={`${buttonVariants({ variant: "outline" })} mb-6`}
       >
+        <ArrowLeftIcon data-icon="inline-start" aria-hidden="true" />
         {ru.comments.backToPost}
       </Link>
       <CommentsSection postId={post.id} initialComments={comments} />

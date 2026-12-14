@@ -1,5 +1,6 @@
 import { loadMorePosts } from "@/app/actions/posts";
 import { PostsList } from "@/components/posts-list";
+import { getAuthorNames } from "@/lib/get-author-names";
 import { ru } from "@/messages/ru";
 
 export const dynamic = "force-dynamic";
@@ -7,12 +8,19 @@ export const dynamic = "force-dynamic";
 const FIRST_POST_OFFSET = 0;
 
 export default async function Home() {
-  const { posts, hasMore } = await loadMorePosts(FIRST_POST_OFFSET);
+  const [{ posts, hasMore }, authorNames] = await Promise.all([
+    loadMorePosts(FIRST_POST_OFFSET),
+    getAuthorNames(),
+  ]);
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
       <h1 className="mb-6 text-2xl font-semibold">{ru.posts.heading}</h1>
-      <PostsList initialPosts={posts} initialHasMore={hasMore} />
+      <PostsList
+        initialPosts={posts}
+        initialHasMore={hasMore}
+        authorNames={authorNames}
+      />
     </main>
   );
 }

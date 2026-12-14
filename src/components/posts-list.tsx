@@ -5,15 +5,21 @@ import { useState, useTransition } from "react";
 import { loadMorePosts } from "@/app/actions/posts";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
+import type { AuthorNames } from "@/lib/get-author-names";
 import { ru } from "@/messages/ru";
 import type { Post } from "@/types/api";
 
 type PostsListProps = {
   initialPosts: Post[];
   initialHasMore: boolean;
+  authorNames: AuthorNames;
 };
 
-export function PostsList({ initialPosts, initialHasMore }: PostsListProps) {
+export function PostsList({
+  initialPosts,
+  initialHasMore,
+  authorNames,
+}: PostsListProps) {
   const [posts, setPosts] = useState(initialPosts);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [hasError, setHasError] = useState(false);
@@ -45,7 +51,7 @@ export function PostsList({ initialPosts, initialHasMore }: PostsListProps) {
       >
         {posts.map((post) => (
           <li key={post.id} className="min-w-0">
-            <PostCard post={post} />
+            <PostCard post={post} authorName={authorNames[post.userId]} />
           </li>
         ))}
       </ul>

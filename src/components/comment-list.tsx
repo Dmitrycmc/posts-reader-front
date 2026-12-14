@@ -4,8 +4,8 @@ import type { Comment } from "@/types/api";
 
 type CommentListProps = {
   comments: Comment[];
-  // Items from this index on are new and take focus when they appear.
-  focusFromIndex: number;
+  // This many first items are new and take focus when they appear.
+  newCount: number;
 };
 
 // Declared outside the component: a stable ref callback runs only on mount.
@@ -13,7 +13,7 @@ function focusOnMount(element: HTMLElement | null) {
   element?.focus();
 }
 
-export function CommentList({ comments, focusFromIndex }: CommentListProps) {
+export function CommentList({ comments, newCount }: CommentListProps) {
   if (comments.length === 0) {
     return <p className="text-muted-foreground">{ru.comments.empty}</p>;
   }
@@ -21,11 +21,10 @@ export function CommentList({ comments, focusFromIndex }: CommentListProps) {
   return (
     <ul className="flex flex-col gap-4">
       {comments.map((comment, index) => {
-        const isNew = index >= focusFromIndex;
+        const isNew = index < newCount;
         return (
-          // The API gives every new comment the same id; the list is append-only.
           <li
-            key={`${comment.id}-${index}`}
+            key={comment.id}
             ref={isNew ? focusOnMount : undefined}
             tabIndex={isNew ? -1 : undefined}
             className="rounded-xl outline-none focus:ring-3 focus:ring-ring/50"

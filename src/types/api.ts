@@ -7,6 +7,11 @@ export type Post = {
   body: string;
 };
 
+export type User = {
+  id: number;
+  name: string;
+};
+
 export type Comment = {
   postId: number;
   id: number;

@@ -7,13 +7,23 @@ import { ru } from "@/messages/ru";
 import type { Post } from "@/types/api";
 import { makeSnippet } from "@/utils/snippet";
 
-export function PostCard({ post }: { post: Post }) {
+type PostCardProps = {
+  post: Post;
+  authorName?: string;
+};
+
+export function PostCard({ post, authorName }: PostCardProps) {
   return (
     <Card className="h-full">
       <CardHeader>
         <CardTitle className="break-words">
           <h2>{post.title}</h2>
         </CardTitle>
+        {authorName && (
+          <p className="text-sm text-muted-foreground">
+            {ru.post.author(authorName)}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-3">
         <p className="break-words text-muted-foreground">

@@ -13,6 +13,8 @@ export const ru = {
   },
   post: {
     commentsLink: "Комментарии",
+    back: "Назад",
+    author: (name: string) => `Автор: ${name}`,
   },
   comments: {
     heading: "Комментарии",

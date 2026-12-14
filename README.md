@@ -12,6 +12,7 @@ Endpoints used:
 - `GET /posts/{id}`
 - `GET /posts/{id}/comments`
 - `POST /posts/{id}/comments`
+- `GET /users` (author names, beyond the assignment)
 
 ## Pages
 
@@ -38,7 +39,6 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 
 - Next.js `next@latest` (16.x), version pinned in `package.json`.
 - Non-standard URLs are built with `rewrites` in `next.config.ts`, see [Custom routing](#custom-routing). `proxy.ts` is not used: it is overkill for two static URL patterns.
-- `/users` is not used (not in the assignment).
 - UI: shadcn/ui + Tailwind, default minimal style.
 - Structure: `src/` directory.
 - There is deliberately no `loading.tsx`: it starts streaming, which sends the 200 status before `notFound()` runs, so a missing post would answer 200 with a 404 page (documented Next.js behavior). An honest 404 status for invalid and missing ids was chosen over a loading skeleton.
@@ -47,7 +47,13 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 - Package manager: pnpm (via corepack in Dockerfile), Node LTS.
 - Language: the assignment does not specify one. UI is Russian by default (the assignment is in Russian); code, comments, identifiers and the final README are English.
 - Delivery: public GitHub repository `posts-reader-front`, plus a live demo on Vercel (link in the README) in addition to Docker.
-- Snippet length ~100 chars; comments in API order (newest at the bottom); form fields `name`, `email`, `body`.
+- Snippet length ~100 chars; form fields `name`, `email`, `body`.
+
+## Beyond the assignment
+
+- Post author names on the home cards and the post page, from `GET /users`. They are secondary: if the request fails, posts are shown without authors. Only `id` and `name` are kept from the user profile.
+- Comments are shown newest first, with the form above the list, so a submitted comment appears next to the form. The API has no dates, so "newest" means the largest `id`.
+- Back links on the post and comments pages, and icons on the navigation buttons. Back links point to a fixed page, not to the browser history, so they also work on a direct visit.
 
 ## Priorities
 
