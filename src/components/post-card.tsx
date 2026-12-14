@@ -14,7 +14,7 @@ type PostCardProps = {
 
 export function PostCard({ post, authorName }: PostCardProps) {
   return (
-    <Card className="h-full">
+    <Card className="relative h-full transition-colors hover:bg-muted/50 hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
       <CardHeader>
         <CardTitle className="break-words">
           <h2>{post.title}</h2>
@@ -29,9 +29,10 @@ export function PostCard({ post, authorName }: PostCardProps) {
         <p className="break-words text-muted-foreground">
           {makeSnippet(post.body, SNIPPET_MAX_LENGTH)}
         </p>
+        {/* The pseudo-element stretches the link over the whole card. */}
         <Link
           href={routes.post(post.id)}
-          className="mt-auto w-fit rounded-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="mt-auto w-fit font-medium underline-offset-4 outline-none group-hover/card:underline group-has-[a:focus-visible]/card:underline after:absolute after:inset-0"
         >
           {ru.posts.readMore}
           <span className="sr-only">: {post.title}</span>

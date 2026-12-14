@@ -89,29 +89,32 @@ export function CommentForm({
   return (
     <form action={formAction} noValidate>
       <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
-        <Field
-          name="name"
-          label={ru.commentForm.nameLabel}
-          error={fieldErrors.name}
-        >
-          <Input
-            {...getFieldProps("name")}
-            autoComplete="name"
-            maxLength={COMMENT_NAME_MAX_LENGTH}
-          />
-        </Field>
-        <Field
-          name="email"
-          label={ru.commentForm.emailLabel}
-          error={fieldErrors.email}
-        >
-          <Input
-            {...getFieldProps("email")}
-            type="email"
-            autoComplete="email"
-            maxLength={COMMENT_EMAIL_MAX_LENGTH}
-          />
-        </Field>
+        {/* One row where there is room, stacked on narrow screens. */}
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          <Field
+            name="name"
+            label={ru.commentForm.nameLabel}
+            error={fieldErrors.name}
+          >
+            <Input
+              {...getFieldProps("name")}
+              autoComplete="name"
+              maxLength={COMMENT_NAME_MAX_LENGTH}
+            />
+          </Field>
+          <Field
+            name="email"
+            label={ru.commentForm.emailLabel}
+            error={fieldErrors.email}
+          >
+            <Input
+              {...getFieldProps("email")}
+              type="email"
+              autoComplete="email"
+              maxLength={COMMENT_EMAIL_MAX_LENGTH}
+            />
+          </Field>
+        </div>
         <Field
           name="body"
           label={ru.commentForm.bodyLabel}

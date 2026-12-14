@@ -1,9 +1,7 @@
-import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { BackLink } from "@/components/back-link";
 import { CommentsSection } from "@/components/comments-section";
-import { buttonVariants } from "@/components/ui/button";
 import { getComments } from "@/lib/api/comments";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
 import { routes } from "@/lib/routes";
@@ -33,15 +31,13 @@ export default async function CommentsPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
-      <h1 className="mb-2 text-2xl font-semibold">{ru.comments.heading}</h1>
-      <p className="mb-4 text-muted-foreground break-words">{post.title}</p>
-      <Link
-        href={routes.post(post.id)}
-        className={`${buttonVariants({ variant: "outline" })} mb-6`}
-      >
-        <ArrowLeftIcon data-icon="inline-start" aria-hidden="true" />
-        {ru.comments.backToPost}
-      </Link>
+      <div className="mb-6 flex items-start gap-3">
+        <BackLink href={routes.post(post.id)} label={ru.comments.backToPost} />
+        <div className="min-w-0">
+          <h1 className="mb-2 text-2xl font-semibold">{ru.comments.heading}</h1>
+          <p className="text-muted-foreground break-words">{post.title}</p>
+        </div>
+      </div>
       <CommentsSection postId={post.id} initialComments={comments} />
     </main>
   );

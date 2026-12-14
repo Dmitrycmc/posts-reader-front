@@ -5,6 +5,7 @@ import { startTransition, useActionState, useState } from "react";
 import { submitComment, type SubmitCommentState } from "@/app/actions/comments";
 import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
 import { nextId } from "@/utils/next-id";
@@ -66,12 +67,19 @@ export function CommentsSection({
 
   return (
     <>
-      <h2 className="mb-4 text-xl font-semibold">{ru.commentForm.heading}</h2>
-      <CommentForm
-        state={state}
-        formAction={formAction}
-        isPending={isPending}
-      />
+      {/* Tinted, so the form stands apart from the comment cards below. */}
+      <Card className="bg-muted/60 [&_input]:bg-background [&_textarea]:bg-background">
+        <CardHeader>
+          <h2 className="text-xl font-semibold">{ru.commentForm.heading}</h2>
+        </CardHeader>
+        <CardContent>
+          <CommentForm
+            state={state}
+            formAction={formAction}
+            isPending={isPending}
+          />
+        </CardContent>
+      </Card>
       {/* The live region must exist before its text changes. */}
       <p role="status" aria-live="polite" className="sr-only">
         {addedComments.length > 0 && ru.comments.added(comments.length)}
