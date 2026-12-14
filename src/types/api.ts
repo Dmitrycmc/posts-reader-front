@@ -1,32 +1,21 @@
-// Shapes below were captured from real jsonplaceholder API responses on 2026-12-12.
+// Derived from the zod schemas, which are the single source of truth for the
+// shapes. `import type` keeps zod and the schemas out of this module at runtime.
+import type { z } from "zod";
 
-export type Post = {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-};
+import type { commentFormSchema } from "@/lib/api/comments/form-schema";
+import type {
+  commentSchema,
+  createdCommentSchema,
+} from "@/lib/api/comments/schema";
+import type { postSchema } from "@/lib/api/posts/schema";
+import type { userSchema } from "@/lib/api/users/schema";
 
-export type User = {
-  id: number;
-  name: string;
-};
+export type Post = z.infer<typeof postSchema>;
 
-export type Comment = {
-  postId: number;
-  id: number;
-  name: string;
-  email: string;
-  body: string;
-};
+export type User = z.infer<typeof userSchema>;
 
-export type NewComment = { name: string; email: string; body: string };
+export type Comment = z.infer<typeof commentSchema>;
 
-// POST /posts/{id}/comments response: postId is a string, id is always 501.
-export type CreatedComment = {
-  name: string;
-  email: string;
-  body: string;
-  postId: string;
-  id: number;
-};
+export type NewComment = z.infer<typeof commentFormSchema>;
+
+export type CreatedComment = z.infer<typeof createdCommentSchema>;

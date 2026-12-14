@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 import { ru } from "@/messages/ru";
-import type { NewComment } from "@/types/api";
 import { normalizeNewlines } from "@/utils/normalize-newlines";
 
 export const COMMENT_NAME_MAX_LENGTH = 100;
@@ -25,4 +24,4 @@ export const commentFormSchema = z.object({
     z.email({ error: errors.invalidEmail }),
   ),
   body: requiredText(COMMENT_BODY_MAX_LENGTH),
-}) satisfies z.ZodType<NewComment>;
+});

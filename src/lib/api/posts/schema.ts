@@ -1,8 +1,7 @@
 import { z } from "zod";
 
-import type { Post } from "@/types/api";
-
-export const postSchema: z.ZodType<Post> = z.object({
+// Shape captured from a real jsonplaceholder response on 2026-12-12.
+export const postSchema = z.object({
   userId: z.number(),
   id: z.number(),
   title: z.string(),
