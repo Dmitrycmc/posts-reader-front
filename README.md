@@ -1,5 +1,7 @@
 # Posts Reader
 
+[![CI](https://github.com/Dmitrycmc/posts-reader-front/actions/workflows/ci.yml/badge.svg)](https://github.com/Dmitrycmc/posts-reader-front/actions/workflows/ci.yml)
+
 A Next.js (App Router, TypeScript) site that reads posts and comments from [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
 
 **Live demo:** https://posts-reader-front.vercel.app/
@@ -18,7 +20,9 @@ pnpm dev
 
 Open http://localhost:3000.
 
-Checks: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`. A pre-commit hook runs all four.
+Checks: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`. A pre-commit hook runs all four, it does not run e2e.
+
+End-to-end tests (Playwright, Chromium): install the browser once with `pnpm exec playwright install chromium`, then run `pnpm e2e`. It builds the app, serves it on port 3100 and runs the tests from [`e2e/`](e2e/). The tests use the real JSONPlaceholder, so they fail without internet.
 
 No configuration is needed. The optional `API_BASE_URL` environment variable points the app at another API (default: `https://jsonplaceholder.typicode.com`).
 
@@ -32,6 +36,18 @@ docker run --rm -p 3000:3000 posts-reader-front
 Open http://localhost:3000. To use another API, add `-e API_BASE_URL=...` to `docker run`.
 
 The image is a multi-stage build of the Next.js `standalone` output. It runs as a non-root user, listens on port 3000 and has a healthcheck that requests a static file, so it does not depend on the external API.
+
+## CI and deploy
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request to `main` with these jobs:
+
+- `quality`: `pnpm format`, `pnpm lint`, `pnpm typecheck`.
+- `test`: `pnpm test`.
+- `build`: `pnpm build` and `docker build`.
+- `e2e`: installs Chromium and runs `pnpm e2e`. If it fails, the Playwright report is kept as the `playwright-report` artifact.
+- `deploy`: uploads the project to Vercel. It runs only on pushes to `main` and only when `quality`, `test`, `build` and `e2e` are all green.
+
+Vercel's own Git deploy of `main` is turned off ([`vercel.json`](vercel.json)), so production is deployed only by this workflow.
 
 ## Routing
 
@@ -69,7 +85,7 @@ The file-system router cannot express `/post-{id}` and `/post-{id}-comments`, so
 - Comments submitted on the page are kept in `localStorage` ([`saved-comments.ts`](src/lib/saved-comments.ts)) and shown after a reload. They are visible in this browser only, broken records are skipped.
 - Breadcrumbs on the post and comments pages ([`Breadcrumbs`](src/components/breadcrumbs.tsx)), a long post title is truncated.
 - English interface: RU/EN switcher in the header ([`LocaleSwitcher`](src/components/locale-switcher.tsx)), the language is stored in the `locale` cookie for one year ([`setLocale`](src/app/actions/locale.ts)). URLs do not change, Russian is the default, form validation messages come in the chosen language. The switcher works without JavaScript.
-- Security headers, Docker hardening (non-root user, healthcheck), unit tests with Vitest.
+- Security headers, Docker hardening (non-root user, healthcheck), unit tests with Vitest, end-to-end tests with Playwright, CI with GitHub Actions.
 
 ## Known limitations
 
@@ -78,10 +94,10 @@ The file-system router cannot express `/post-{id}` and `/post-{id}-comments`, so
 - Any well-formed email is accepted, nothing proves that it belongs to the author. A real service would confirm it with a code or a link, or through sign-in.
 - The comment form requires JavaScript. The standard `submitComment.bind(null, postId)` with `useActionState` would also work without it, but in Next 16.5.1 a no-JavaScript `POST` of such a bound action hangs the server at 100% CPU, so the form calls the action through a client function instead. The root cause inside Next.js or React was not investigated.
 - There is no Content-Security-Policy header: Next.js needs a separate script setup for it.
+- The e2e tests depend on the availability and unchanged data of the real API. Playwright retries a failed test twice, also locally.
 
 ## Possible improvements
 
-- End-to-end tests with Playwright and CI with GitHub Actions.
 - Keep the Show More state in the URL (`?page=`).
 - After Show More, move focus to the new cards and announce them: now keyboard focus is lost.
 - `global-error.tsx` for errors in the root layout.
