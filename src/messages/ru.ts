@@ -4,6 +4,9 @@ export const ru = {
     description: "Читайте посты и комментарии к ним.",
     homeLink: "На главную",
   },
+  localeSwitcher: {
+    label: "Язык",
+  },
   posts: {
     heading: "Посты",
     readMore: "Читать дальше",

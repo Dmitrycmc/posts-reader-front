@@ -6,6 +6,9 @@ export const en: Messages = {
     description: "Read posts and their comments.",
     homeLink: "Home",
   },
+  localeSwitcher: {
+    label: "Language",
+  },
   posts: {
     heading: "Posts",
     readMore: "Read more",
