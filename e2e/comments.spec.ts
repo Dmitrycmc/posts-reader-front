@@ -49,6 +49,10 @@ test.describe("comments", () => {
 
     await page.goto(OTHER_POST_PATH);
     await expect(items.first()).toBeVisible();
+    // Saved comments are read from localStorage after hydration. The form only
+    // works with JavaScript, so a shown error proves the page is hydrated.
+    await page.getByRole("button", { name: SUBMIT }).click();
+    await expect(page.getByText(REQUIRED_ERROR).first()).toBeVisible();
     await expect(page.getByText(BODY)).toHaveCount(0);
   });
 });

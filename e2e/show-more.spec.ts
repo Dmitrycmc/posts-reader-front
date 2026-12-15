@@ -11,6 +11,8 @@ test.describe("show more", () => {
   test("loads posts page by page until the button disappears", async ({
     page,
   }) => {
+    // About 8 sequential Server Actions hit the real upstream API.
+    test.slow();
     await page.goto("/");
     const cards = page.getByRole("link", { name: READ_MORE_LINK });
     const showMore = page.getByRole("button", { name: SHOW_MORE });
