@@ -5,8 +5,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CommentsSection } from "@/components/comments-section";
 import { getComments } from "@/lib/api/comments";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
+import { getLocale } from "@/lib/get-locale";
 import { routes } from "@/lib/routes";
-import { ru } from "@/messages/ru";
+import { getMessages } from "@/messages";
 
 export async function generateMetadata({
   params,
@@ -14,9 +15,10 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const messages = getMessages(await getLocale());
   const post = await getPostOrNotFound(id);
 
-  return { title: ru.comments.pageTitle(post.title) };
+  return { title: messages.comments.pageTitle(post.title) };
 }
 
 export default async function CommentsPage({
@@ -24,6 +26,7 @@ export default async function CommentsPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const messages = getMessages(await getLocale());
   const { id } = await params;
   // The API returns [] with 200 for missing posts, so check existence first.
   const post = await getPostOrNotFound(id);
@@ -33,18 +36,23 @@ export default async function CommentsPage({
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
       <div className="mb-4 flex items-center gap-3">
-        <BackLink href={routes.post(post.id)} label={ru.comments.backToPost} />
+        <BackLink
+          href={routes.post(post.id)}
+          label={messages.comments.backToPost}
+        />
         <Breadcrumbs
-          ariaLabel={ru.breadcrumbs.navLabel}
+          ariaLabel={messages.breadcrumbs.navLabel}
           items={[
-            { label: ru.breadcrumbs.home, href: routes.home() },
+            { label: messages.breadcrumbs.home, href: routes.home() },
             { label: post.title, href: routes.post(post.id), truncate: true },
-            { label: ru.comments.heading },
+            { label: messages.comments.heading },
           ]}
         />
       </div>
       <div className="mb-6">
-        <h1 className="mb-2 text-2xl font-semibold">{ru.comments.heading}</h1>
+        <h1 className="mb-2 text-2xl font-semibold">
+          {messages.comments.heading}
+        </h1>
       </div>
       <CommentsSection postId={post.id} initialComments={comments} />
     </main>

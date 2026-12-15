@@ -10,9 +10,9 @@ import {
 import { submitComment, type SubmitCommentState } from "@/app/actions/comments";
 import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
+import { useMessages } from "@/components/locale-provider";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { appendSavedComment, readSavedComments } from "@/lib/saved-comments";
-import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
 import { getLocalStorage } from "@/utils/get-local-storage";
 import { nextId } from "@/utils/next-id";
@@ -42,6 +42,7 @@ export function CommentsSection({
   postId,
   initialComments,
 }: CommentsSectionProps) {
+  const messages = useMessages();
   const [addedComments, setAddedComments] = useState<Comment[]>([]);
 
   // Read once per mount: comments added later are in `addedComments`.
@@ -115,7 +116,9 @@ export function CommentsSection({
       {/* Tinted, so the form stands apart from the comment cards below. */}
       <Card className="bg-muted/60 [&_input]:bg-background [&_textarea]:bg-background">
         <CardHeader>
-          <h2 className="text-xl font-semibold">{ru.commentForm.heading}</h2>
+          <h2 className="text-xl font-semibold">
+            {messages.commentForm.heading}
+          </h2>
         </CardHeader>
         <CardContent>
           <CommentForm
@@ -127,7 +130,7 @@ export function CommentsSection({
       </Card>
       {/* The live region must exist before its text changes. */}
       <p role="status" aria-live="polite" className="sr-only">
-        {addedComments.length > 0 && ru.comments.added(comments.length)}
+        {addedComments.length > 0 && messages.comments.added(comments.length)}
       </p>
       <div className="mt-8">
         <CommentList comments={comments} newCount={addedComments.length} />

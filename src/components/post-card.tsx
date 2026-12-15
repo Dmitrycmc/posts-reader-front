@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
 
+import { useMessages } from "@/components/locale-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SNIPPET_MAX_LENGTH } from "@/lib/constants";
 import { routes } from "@/lib/routes";
-import { ru } from "@/messages/ru";
 import type { Post } from "@/types/api";
 import { makeSnippet } from "@/utils/snippet";
 
@@ -13,6 +15,7 @@ type PostCardProps = {
 };
 
 export function PostCard({ post, authorName }: PostCardProps) {
+  const messages = useMessages();
   return (
     <Card className="relative h-full transition-colors hover:bg-muted/50 hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
       <CardHeader>
@@ -21,7 +24,7 @@ export function PostCard({ post, authorName }: PostCardProps) {
         </CardTitle>
         {authorName && (
           <p className="text-sm text-muted-foreground">
-            {ru.post.author(authorName)}
+            {messages.post.author(authorName)}
           </p>
         )}
       </CardHeader>
@@ -34,7 +37,7 @@ export function PostCard({ post, authorName }: PostCardProps) {
           href={routes.post(post.id)}
           className="mt-auto w-fit font-medium underline-offset-4 outline-none group-hover/card:underline group-has-[a:focus-visible]/card:underline after:absolute after:inset-0"
         >
-          {ru.posts.readMore}
+          {messages.posts.readMore}
           <span className="sr-only">: {post.title}</span>
         </Link>
       </CardContent>

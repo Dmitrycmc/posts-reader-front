@@ -7,8 +7,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 import { getAuthorNames } from "@/lib/get-author-names";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
+import { getLocale } from "@/lib/get-locale";
 import { routes } from "@/lib/routes";
-import { ru } from "@/messages/ru";
+import { getMessages } from "@/messages";
 
 export async function generateMetadata({
   params,
@@ -26,6 +27,7 @@ export default async function PostPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const messages = getMessages(await getLocale());
   const { id } = await params;
   const post = await getPostOrNotFound(id);
   const authorName = (await getAuthorNames())[post.userId];
@@ -33,11 +35,11 @@ export default async function PostPage({
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
       <div className="mb-4 flex items-center gap-3">
-        <BackLink href={routes.home()} label={ru.post.back} />
+        <BackLink href={routes.home()} label={messages.post.back} />
         <Breadcrumbs
-          ariaLabel={ru.breadcrumbs.navLabel}
+          ariaLabel={messages.breadcrumbs.navLabel}
           items={[
-            { label: ru.breadcrumbs.home, href: routes.home() },
+            { label: messages.breadcrumbs.home, href: routes.home() },
             { label: post.title, truncate: true },
           ]}
         />
@@ -46,14 +48,14 @@ export default async function PostPage({
         <h1 className="text-2xl font-semibold break-words">{post.title}</h1>
         {authorName && (
           <p className="mt-2 text-sm text-muted-foreground">
-            {ru.post.author(authorName)}
+            {messages.post.author(authorName)}
           </p>
         )}
       </div>
       <p className="mb-6 break-words whitespace-pre-line">{post.body}</p>
       <Link href={routes.comments(post.id)} className={buttonVariants()}>
         <MessageCircleIcon data-icon="inline-start" aria-hidden="true" />
-        {ru.post.commentsLink}
+        {messages.post.commentsLink}
       </Link>
     </main>
   );

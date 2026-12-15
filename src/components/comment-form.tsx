@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 
 import type { SubmitCommentState } from "@/app/actions/comments";
+import { useMessages } from "@/components/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,7 +12,6 @@ import {
   COMMENT_EMAIL_MAX_LENGTH,
   COMMENT_NAME_MAX_LENGTH,
 } from "@/lib/api/comments/form-schema";
-import { ru } from "@/messages/ru";
 import type { NewComment } from "@/types/api";
 
 type FieldName = keyof NewComment;
@@ -59,6 +59,7 @@ export function CommentForm({
   formAction,
   isPending,
 }: CommentFormProps) {
+  const messages = useMessages();
   const fieldErrors = state.status === "invalid" ? state.fieldErrors : {};
   const values =
     state.status === "invalid" || state.status === "failed"
@@ -93,7 +94,7 @@ export function CommentForm({
         <div className="grid items-start gap-4 sm:grid-cols-2">
           <Field
             name="name"
-            label={ru.commentForm.nameLabel}
+            label={messages.commentForm.nameLabel}
             error={fieldErrors.name}
           >
             <Input
@@ -104,7 +105,7 @@ export function CommentForm({
           </Field>
           <Field
             name="email"
-            label={ru.commentForm.emailLabel}
+            label={messages.commentForm.emailLabel}
             error={fieldErrors.email}
           >
             <Input
@@ -117,7 +118,7 @@ export function CommentForm({
         </div>
         <Field
           name="body"
-          label={ru.commentForm.bodyLabel}
+          label={messages.commentForm.bodyLabel}
           error={fieldErrors.body}
         >
           <Textarea
@@ -129,11 +130,13 @@ export function CommentForm({
         {/* Unmounted while pending so a repeated failure is announced again. */}
         {state.status === "failed" && !isPending && (
           <p role="alert" className="text-destructive">
-            {ru.commentForm.submitError}
+            {messages.commentForm.submitError}
           </p>
         )}
         <Button type="submit" loading={isPending} className="self-start">
-          {isPending ? ru.commentForm.submitting : ru.commentForm.submit}
+          {isPending
+            ? messages.commentForm.submitting
+            : messages.commentForm.submit}
         </Button>
       </fieldset>
     </form>

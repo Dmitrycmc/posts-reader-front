@@ -1,5 +1,7 @@
+"use client";
+
+import { useMessages } from "@/components/locale-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
 
 type CommentListProps = {
@@ -14,8 +16,9 @@ function focusOnMount(element: HTMLElement | null) {
 }
 
 export function CommentList({ comments, newCount }: CommentListProps) {
+  const messages = useMessages();
   if (comments.length === 0) {
-    return <p className="text-muted-foreground">{ru.comments.empty}</p>;
+    return <p className="text-muted-foreground">{messages.comments.empty}</p>;
   }
 
   return (

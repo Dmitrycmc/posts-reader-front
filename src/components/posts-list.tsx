@@ -3,10 +3,10 @@
 import { useState, useTransition } from "react";
 
 import { loadMorePosts } from "@/app/actions/posts";
+import { useMessages } from "@/components/locale-provider";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
 import type { AuthorNames } from "@/lib/get-author-names";
-import { ru } from "@/messages/ru";
 import type { Post } from "@/types/api";
 
 type PostsListProps = {
@@ -20,6 +20,7 @@ export function PostsList({
   initialHasMore,
   authorNames,
 }: PostsListProps) {
+  const messages = useMessages();
   const [posts, setPosts] = useState(initialPosts);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [hasError, setHasError] = useState(false);
@@ -57,13 +58,13 @@ export function PostsList({
       </ul>
       {hasError && (
         <p role="alert" className="mt-4 text-destructive">
-          {ru.posts.loadError}
+          {messages.posts.loadError}
         </p>
       )}
       {hasMore && (
         <div className="mt-6 flex justify-center">
           <Button onClick={handleShowMore} loading={isPending}>
-            {isPending ? ru.posts.loading : ru.posts.showMore}
+            {isPending ? messages.posts.loading : messages.posts.showMore}
           </Button>
         </div>
       )}
