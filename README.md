@@ -65,33 +65,33 @@ Links are built only by the [`routes`](src/lib/routes.ts) helper, and the id is 
 - [x] Home: 12 posts, short snippets
 - [x] Show More: loads next 12; hidden after the last batch (100 posts total); double-click guard
 - [x] Post page: full text, button to comments
-- [ ] Comments page: list and form (name, email, body)
-- [ ] New comment is visible right after submit (jsonplaceholder does not persist it)
+- [x] Comments page: list and form (name, email, body)
+- [x] New comment is visible right after submit (jsonplaceholder does not persist it)
 - [x] 404 for invalid ids (`0`, `101`, `abc`, `007`)
 - [x] Error and not-found states (`error.tsx`, `not-found.tsx`); no `loading.tsx`, see Decisions
-- [ ] Dockerfile: multi-stage, `output: 'standalone'`, one-command run
+- [x] Dockerfile: multi-stage, `output: 'standalone'`, one-command run
 - [ ] README with run instructions and decisions, `.dockerignore`, `.gitignore`
 
 ### Should
 
-- [ ] Responsive UI
-- [ ] Form validation (zod): trim, email, length limits, errors under fields
-- [ ] Server Action for submit with a visible pending state (spinner, disabled form); no optimistic UI
+- [x] Responsive UI
+- [x] Form validation (zod): trim, email, length limits, errors under fields
+- [x] Server Action for submit with a visible pending state (spinner, disabled form); no optimistic UI
 - [x] zod validation of API responses
 - [x] Fetch wrapper: timeout, `ApiError`, `API_BASE_URL` read from a single env file
-- [ ] Security headers in `next.config.ts`
+- [x] Security headers in `next.config.ts`
 - [x] Internal `/posts/5` returns 404 or redirects to `/post-5`
 - [x] Check post exists before fetching comments (API returns `[]` with 200 for missing posts)
-- [ ] `generateMetadata` for post and comments pages
+- [x] `generateMetadata` for post and comments pages
 - [x] Clear network error messages
-- [ ] Accessibility: `aria-live` for new comment, focus management, keyboard
-- [ ] Docker: non-root user, healthcheck, `HOSTNAME=0.0.0.0`
+- [x] Accessibility: `aria-live` for new comment, focus management, keyboard
+- [x] Docker: non-root user, healthcheck, `HOSTNAME=0.0.0.0`
 - [x] ESLint and Prettier
 - [x] Explicit `revalidate` for fetch
 
 ### Nice
 
-- [ ] Vitest: `routes.ts`, API layer, validation
+- [x] Vitest: `routes.ts`, API layer, validation
 - [ ] Playwright e2e: routing, Show More, comment submit
 - [ ] GitHub Actions CI (lint, typecheck, test, docker build)
 - [ ] Show More state in URL (`?page=`) so "back" keeps the list
