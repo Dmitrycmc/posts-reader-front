@@ -9,12 +9,13 @@ on:
 permissions:
   contents: read
 
+env:
+  # Git hooks are not needed in CI.
+  HUSKY: 0
+
 jobs:
-  checks:
+  quality:
     runs-on: ubuntu-latest
-    env:
-      # Git hooks are not needed in CI.
-      HUSKY: 0
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +37,37 @@ jobs:
       - run: pnpm exec next typegen
       - run: pnpm typecheck
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
       - run: pnpm test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: docker build .
