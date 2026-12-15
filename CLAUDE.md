@@ -12,7 +12,7 @@ Scaffolded with Next.js (PLAN.md item 1 done); app code is built item by item pe
 
 - build: `pnpm build` (`next build` also typechecks)
 - dev: `pnpm dev`
-- test: `pnpm test` (`vitest run`); single file: `pnpm test src/utils/smoke.test.ts`
+- test: `pnpm test` (`vitest run`); single file: `pnpm test src/utils/next-id.test.ts`
 - lint: `pnpm lint` (`eslint`)
 - typecheck: `pnpm typecheck` (`tsc --noEmit`)
 - format: `pnpm format` (`prettier --check .`)

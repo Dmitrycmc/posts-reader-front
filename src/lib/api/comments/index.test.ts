@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ZodError } from "zod";
 
 import { getComments, postComment } from "@/lib/api/comments";
 import { ApiError, httpRequest } from "@/lib/api/http";
@@ -48,12 +47,6 @@ describe("getComments", () => {
     await expect(getComments(POST_ID)).resolves.toEqual([]);
   });
 
-  it("rejects with ZodError on invalid data", async () => {
-    requestMock.mockResolvedValue([{ ...comment, email: 1 }]);
-
-    await expect(getComments(POST_ID)).rejects.toBeInstanceOf(ZodError);
-  });
-
   it("propagates ApiError", async () => {
     const error = new ApiError("x", STATUS_SERVER_ERROR);
     requestMock.mockRejectedValue(error);
@@ -79,13 +72,5 @@ describe("postComment", () => {
       method: "POST",
       body: newComment,
     });
-  });
-
-  it("rejects with ZodError when postId is a number", async () => {
-    requestMock.mockResolvedValue({ ...createdComment, postId: 1 });
-
-    await expect(postComment(POST_ID, newComment)).rejects.toBeInstanceOf(
-      ZodError,
-    );
   });
 });

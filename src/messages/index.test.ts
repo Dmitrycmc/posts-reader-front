@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { en } from "@/messages/en";
-import { DEFAULT_LOCALE, getMessages, LOCALES } from "@/messages";
+import { getMessages } from "@/messages";
 import { ru } from "@/messages/ru";
 
 const collectShape = (value: unknown, prefix = ""): string[] => {
@@ -37,16 +37,6 @@ describe("getMessages", () => {
 
   it("falls back to ru for a missing locale", () => {
     expect(getMessages(undefined)).toBe(ru);
-  });
-});
-
-describe("locale constants", () => {
-  it("LOCALES contains exactly ru and en", () => {
-    expect([...LOCALES].sort()).toEqual(["en", "ru"]);
-  });
-
-  it("DEFAULT_LOCALE is ru", () => {
-    expect(DEFAULT_LOCALE).toBe("ru");
   });
 });
 

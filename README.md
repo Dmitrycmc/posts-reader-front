@@ -22,7 +22,7 @@ Open http://localhost:3000.
 
 Checks: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`. A pre-commit hook runs all four, it does not run e2e.
 
-End-to-end tests (Playwright, Chromium): install the browser once with `pnpm exec playwright install chromium`, then run `pnpm e2e`. It builds the app, serves it on port 3100 and runs the tests from [`e2e/`](e2e/). There are 26 tests in 7 spec files. UI labels in the specs come from the dictionary through [`e2e/labels.ts`](e2e/labels.ts) (the language and ARIA snapshot checks keep literals on purpose), locators are role based, there is no `data-testid`. The tests use the real JSONPlaceholder, so they fail without internet.
+End-to-end tests (Playwright, Chromium): install the browser once with `pnpm exec playwright install chromium`, then run `pnpm e2e`. It builds the app, serves it on port 3100 and runs the tests from [`e2e/`](e2e/). There are 20 tests in 7 spec files. UI labels in the specs come from the dictionary through [`e2e/labels.ts`](e2e/labels.ts) (the language and ARIA snapshot checks keep literals on purpose), locators are role based, there is no `data-testid`. The tests use the real JSONPlaceholder, so they fail without internet.
 
 No configuration is needed. The optional `API_BASE_URL` environment variable points the app at another API (default: `https://jsonplaceholder.typicode.com`).
 

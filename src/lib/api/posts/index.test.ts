@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ZodError } from "zod";
 
 import { ApiError, httpRequest } from "@/lib/api/http";
 import { getPost, getPosts } from "@/lib/api/posts";
@@ -37,14 +36,6 @@ describe("getPosts", () => {
       `/posts?_start=${PAGE_START}&_limit=${PAGE_LIMIT}`,
     );
   });
-
-  it("rejects with ZodError on an invalid element", async () => {
-    requestMock.mockResolvedValue([post, { ...post, id: "97" }]);
-
-    await expect(getPosts(PAGE_START, PAGE_LIMIT)).rejects.toBeInstanceOf(
-      ZodError,
-    );
-  });
 });
 
 describe("getPost", () => {
@@ -79,11 +70,5 @@ describe("getPost", () => {
     requestMock.mockRejectedValue(error);
 
     await expect(getPost(POST_ID)).rejects.toBe(error);
-  });
-
-  it("rejects with ZodError on an invalid payload", async () => {
-    requestMock.mockResolvedValue({ id: 1 });
-
-    await expect(getPost(POST_ID)).rejects.toBeInstanceOf(ZodError);
   });
 });

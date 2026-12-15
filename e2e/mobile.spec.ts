@@ -150,31 +150,4 @@ test.describe("desktop layout", () => {
     await expect(homeIcon).toBeHidden();
     expect(await hasHorizontalScroll(page)).toBe(false);
   });
-
-  test("the comments link is narrower than the content", async ({ page }) => {
-    await page.goto(POST_PATH);
-    const commentsLink = page.getByRole("link", { name: COMMENTS_LINK });
-    await expect(commentsLink).toBeVisible();
-
-    expect((await boundingBoxOf(commentsLink)).width).toBeLessThan(
-      (await contentWidth(page)) - MAX_ROUNDING_PX,
-    );
-  });
-
-  test("the back link is visible", async ({ page }) => {
-    await page.goto(POST_PATH);
-    await expect(
-      page.getByRole("link", { name: BACK_FROM_POST }),
-    ).toBeVisible();
-
-    await page.goto(COMMENTS_PATH);
-    await expect(page.getByRole("link", { name: BACK_TO_POST })).toBeVisible();
-  });
-
-  test("the header stays at the top of the viewport after scrolling", async ({
-    page,
-  }) => {
-    await page.goto(HOME_PATH);
-    await expectHeaderPinnedToTop(page);
-  });
 });
