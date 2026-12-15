@@ -89,9 +89,12 @@ export function CommentForm({
 
   return (
     <form action={formAction} noValidate>
-      <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
+      <fieldset
+        disabled={isPending}
+        className="flex min-w-0 flex-col gap-3 sm:gap-4"
+      >
         {/* One row where there is room, stacked on narrow screens. */}
-        <div className="grid items-start gap-4 sm:grid-cols-2">
+        <div className="grid items-start gap-3 sm:grid-cols-2 sm:gap-4">
           <Field
             name="name"
             label={messages.commentForm.nameLabel}

@@ -1,4 +1,5 @@
 import { ChevronLeftIcon } from "lucide-react";
+import { cn } from "cn";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -10,7 +11,10 @@ export function BackLink({ href, label }: { href: string; label: string }) {
       href={href}
       aria-label={label}
       title={label}
-      className={buttonVariants({ variant: "outline", size: "icon" })}
+      className={cn(
+        buttonVariants({ variant: "outline", size: "icon" }),
+        "hidden sm:inline-flex",
+      )}
     >
       <ChevronLeftIcon aria-hidden="true" />
     </Link>

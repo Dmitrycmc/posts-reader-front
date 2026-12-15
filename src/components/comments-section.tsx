@@ -114,9 +114,9 @@ export function CommentsSection({
   return (
     <>
       {/* Tinted, so the form stands apart from the comment cards below. */}
-      <Card className="bg-primary/5 ring-primary/20 [&_input]:bg-background [&_textarea]:bg-background">
+      <Card className="bg-primary/5 ring-primary/20 [--card-spacing:--spacing(3)] sm:[--card-spacing:--spacing(4)] [&_input]:bg-background [&_textarea]:bg-background">
         <CardHeader>
-          <h2 className="text-xl font-semibold">
+          <h2 className="text-lg sm:text-xl font-semibold">
             {messages.commentForm.heading}
           </h2>
         </CardHeader>
@@ -132,7 +132,7 @@ export function CommentsSection({
       <p role="status" aria-live="polite" className="sr-only">
         {addedComments.length > 0 && messages.comments.added(comments.length)}
       </p>
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         <CommentList comments={comments} newCount={addedComments.length} />
       </div>
     </>

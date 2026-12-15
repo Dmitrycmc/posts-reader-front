@@ -33,7 +33,7 @@ export default async function PostPage({
   const authorName = (await getAuthorNames())[post.userId];
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
       <div className="mb-4 flex items-center gap-3">
         <BackLink href={routes.home()} label={messages.post.back} />
         <Breadcrumbs
@@ -45,14 +45,18 @@ export default async function PostPage({
         />
       </div>
       <div className="mb-4">
-        <h1 className="text-2xl font-semibold break-words">{post.title}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold break-words">
+          {post.title}
+        </h1>
         {authorName && (
           <p className="mt-2 text-sm text-muted-foreground">
             {messages.post.author(authorName)}
           </p>
         )}
       </div>
-      <p className="mb-6 break-words whitespace-pre-line">{post.body}</p>
+      <p className="mb-4 break-words whitespace-pre-line sm:mb-6">
+        {post.body}
+      </p>
       <Link
         href={routes.comments(post.id)}
         className={buttonVariants({ className: "w-full sm:w-auto" })}

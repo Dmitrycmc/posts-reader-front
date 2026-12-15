@@ -22,7 +22,7 @@ export function CommentList({ comments, newCount }: CommentListProps) {
   }
 
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className="flex flex-col gap-3 sm:gap-4">
       {comments.map((comment, index) => {
         const isNew = index < newCount;
         return (

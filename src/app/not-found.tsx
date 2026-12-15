@@ -8,9 +8,13 @@ export default async function NotFound() {
   const messages = getMessages(await getLocale());
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
-      <h1 className="mb-2 text-2xl font-semibold">{messages.notFound.title}</h1>
-      <p className="mb-6 text-muted-foreground">{messages.notFound.message}</p>
+    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
+      <h1 className="mb-2 text-xl sm:text-2xl font-semibold">
+        {messages.notFound.title}
+      </h1>
+      <p className="mb-4 text-muted-foreground sm:mb-6">
+        {messages.notFound.message}
+      </p>
       <Link href={routes.home()} className={buttonVariants()}>
         {messages.notFound.homeLink}
       </Link>

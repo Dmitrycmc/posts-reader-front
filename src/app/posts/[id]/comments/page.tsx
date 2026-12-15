@@ -34,7 +34,7 @@ export default async function CommentsPage({
   const comments = await getComments(post.id);
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
       <div className="mb-4 flex items-center gap-3">
         <BackLink
           href={routes.post(post.id)}
@@ -49,8 +49,8 @@ export default async function CommentsPage({
           ]}
         />
       </div>
-      <div className="mb-6">
-        <h1 className="mb-2 text-2xl font-semibold">
+      <div className="mb-4 sm:mb-6">
+        <h1 className="mb-2 text-xl sm:text-2xl font-semibold">
           {messages.comments.heading}
         </h1>
       </div>
