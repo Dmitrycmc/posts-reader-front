@@ -54,6 +54,6 @@ export const ru = {
       "Такой страницы нет. Возможно, она была удалена или адрес неверен.",
     homeLink: "На главную",
   },
-} as const;
+};
 
 export type Messages = typeof ru;
