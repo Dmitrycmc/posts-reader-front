@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { appendSavedComment, readSavedComments } from "@/lib/saved-comments";
+import { createStorage } from "@/test-utils/create-storage";
 
 const KEY = "posts-reader:comments:1";
 
@@ -13,25 +14,6 @@ const comment = {
 };
 
 const secondComment = { ...comment, id: 502, body: "Again" };
-
-function createStorage(entries: Record<string, string> = {}): Storage {
-  const items = new Map(Object.entries(entries));
-
-  return {
-    get length() {
-      return items.size;
-    },
-    clear: () => items.clear(),
-    getItem: (key) => items.get(key) ?? null,
-    key: (index) => [...items.keys()][index] ?? null,
-    removeItem: (key) => {
-      items.delete(key);
-    },
-    setItem: (key, value) => {
-      items.set(key, value);
-    },
-  };
-}
 
 function throwStorageError(): never {
   throw new Error("QuotaExceededError");

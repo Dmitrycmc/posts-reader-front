@@ -4,6 +4,7 @@ import { submitComment } from "@/app/actions/comments";
 import { postComment } from "@/lib/api/comments";
 import { ApiError } from "@/lib/api/http";
 import { ru } from "@/messages/ru";
+import { buildFormData } from "@/test-utils/build-form-data";
 import type { CreatedComment } from "@/types/api";
 
 vi.mock("@/lib/api/comments");
@@ -34,14 +35,6 @@ const CREATED_COMMENT: CreatedComment = {
   email: "stored@example.com",
   body: "Stored body",
 };
-
-function buildFormData(fields: Record<string, string>): FormData {
-  const formData = new FormData();
-  for (const [key, value] of Object.entries(fields)) {
-    formData.set(key, value);
-  }
-  return formData;
-}
 
 describe("submitComment", () => {
   const postCommentMock = vi.mocked(postComment);

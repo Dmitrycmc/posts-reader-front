@@ -1,25 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { createStorage } from "@/test-utils/create-storage";
 import { readJson } from "@/utils/read-json";
-
-function createStorage(entries: Record<string, string> = {}): Storage {
-  const items = new Map(Object.entries(entries));
-
-  return {
-    get length() {
-      return items.size;
-    },
-    clear: () => items.clear(),
-    getItem: (key) => items.get(key) ?? null,
-    key: (index) => [...items.keys()][index] ?? null,
-    removeItem: (key) => {
-      items.delete(key);
-    },
-    setItem: (key, value) => {
-      items.set(key, value);
-    },
-  };
-}
 
 describe("readJson", () => {
   it("returns the parsed value stored under the key", () => {

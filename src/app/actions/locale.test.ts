@@ -3,20 +3,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { setLocale } from "@/app/actions/locale";
 import { LOCALE_COOKIE_NAME } from "@/lib/get-locale";
+import { buildFormData } from "@/test-utils/build-form-data";
 
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 
 const SECONDS_IN_YEAR = 60 * 60 * 24 * 365;
 
 const set = vi.fn();
-
-function buildFormData(fields: Record<string, string>): FormData {
-  const formData = new FormData();
-  for (const [key, value] of Object.entries(fields)) {
-    formData.set(key, value);
-  }
-  return formData;
-}
 
 describe("setLocale", () => {
   beforeEach(() => {

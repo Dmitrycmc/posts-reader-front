@@ -5,6 +5,7 @@ import { submitComment } from "@/app/actions/comments";
 import { postComment } from "@/lib/api/comments";
 import { en } from "@/messages/en";
 import { ru } from "@/messages/ru";
+import { buildFormData } from "@/test-utils/build-form-data";
 
 vi.mock("@/lib/api/comments");
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
@@ -17,14 +18,6 @@ const INVALID_FIELDS = {
   email: " not-an-email ",
   body: "Nice post",
 };
-
-function buildFormData(fields: Record<string, string>): FormData {
-  const formData = new FormData();
-  for (const [key, value] of Object.entries(fields)) {
-    formData.set(key, value);
-  }
-  return formData;
-}
 
 function mockCookies(values: Record<string, string>) {
   vi.mocked(cookies).mockResolvedValue({
