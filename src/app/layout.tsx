@@ -40,11 +40,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header className="border-b border-black/10 dark:border-white/15">
+        <header className="border-b-2 border-primary">
           <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <Link
               href={routes.home()}
-              className="font-semibold hover:underline"
+              className="-ml-2 rounded-md px-2 py-1 font-semibold transition-colors motion-reduce:transition-none hover:bg-primary/10"
             >
               {messages.site.homeLink}
             </Link>

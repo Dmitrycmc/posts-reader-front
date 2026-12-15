@@ -17,10 +17,18 @@ type PostCardProps = {
 export function PostCard({ post, authorName }: PostCardProps) {
   const messages = useMessages();
   return (
-    <Card className="relative h-full transition-colors hover:bg-muted/50 hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+    <Card className="relative h-full transition-[color,background-color,box-shadow] motion-reduce:transition-none hover:bg-muted/50 hover:ring-primary/50 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
       <CardHeader>
-        <CardTitle className="break-words">
-          <h2>{post.title}</h2>
+        <CardTitle className="break-words transition-colors motion-reduce:transition-none group-hover/card:text-primary group-has-[a:focus-visible]/card:text-primary">
+          <h2>
+            {/* The pseudo-element stretches the link over the whole card. */}
+            <Link
+              href={routes.post(post.id)}
+              className="outline-none after:absolute after:inset-0"
+            >
+              {post.title}
+            </Link>
+          </h2>
         </CardTitle>
         {authorName && (
           <p className="text-sm text-muted-foreground">
@@ -32,14 +40,6 @@ export function PostCard({ post, authorName }: PostCardProps) {
         <p className="break-words text-muted-foreground">
           {makeSnippet(post.body, SNIPPET_MAX_LENGTH)}
         </p>
-        {/* The pseudo-element stretches the link over the whole card. */}
-        <Link
-          href={routes.post(post.id)}
-          className="mt-auto w-fit font-medium underline-offset-4 outline-none group-hover/card:underline group-has-[a:focus-visible]/card:underline after:absolute after:inset-0"
-        >
-          {messages.posts.readMore}
-          <span className="sr-only">: {post.title}</span>
-        </Link>
       </CardContent>
     </Card>
   );

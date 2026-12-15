@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { ChevronLeftIcon } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +12,7 @@ export function BackLink({ href, label }: { href: string; label: string }) {
       title={label}
       className={buttonVariants({ variant: "outline", size: "icon" })}
     >
-      <ArrowLeftIcon aria-hidden="true" />
+      <ChevronLeftIcon aria-hidden="true" />
     </Link>
   );
 }

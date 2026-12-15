@@ -11,7 +11,6 @@ export const en: Messages = {
   },
   posts: {
     heading: "Posts",
-    readMore: "Read more",
     showMore: "Show more",
     loading: "Loading…",
     loadError: "Failed to load posts. Please try again.",

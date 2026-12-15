@@ -20,7 +20,7 @@ export function LocaleSwitcher({ locale, label }: LocaleSwitcherProps) {
             aria-current={item === locale ? "true" : undefined}
             className={cn(
               buttonVariants({
-                variant: item === locale ? "secondary" : "ghost",
+                variant: item === locale ? "default" : "ghost",
                 size: "sm",
               }),
               "cursor-pointer uppercase",

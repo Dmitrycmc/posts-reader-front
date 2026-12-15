@@ -9,7 +9,6 @@ export const ru = {
   },
   posts: {
     heading: "Посты",
-    readMore: "Читать дальше",
     showMore: "Показать ещё",
     loading: "Загрузка…",
     loadError: "Не удалось загрузить посты. Попробуйте ещё раз.",

@@ -4,7 +4,6 @@ const POST_TITLE =
   "sunt aut facere repellat provident occaecati excepturi optio reprehenderit";
 const HOME_HEADING = "Посты";
 const COMMENTS_HEADING = "Комментарии";
-const READ_MORE = "Читать дальше";
 const BREADCRUMBS_LABEL = "Навигационная цепочка";
 const BREADCRUMB_HOME = "Главная";
 const BACK_FROM_POST = "Назад";
@@ -22,11 +21,7 @@ test.describe("reading flow", () => {
     page,
   }) => {
     await page.goto("/");
-    await page
-      .getByRole("link", {
-        name: new RegExp(`^${READ_MORE}\\s*: ${POST_TITLE}`),
-      })
-      .click();
+    await page.getByRole("link", { name: POST_TITLE, exact: true }).click();
 
     await expect(page).toHaveURL(POST_URL);
     await expect(page.getByRole("heading", heading1(POST_TITLE))).toBeVisible();

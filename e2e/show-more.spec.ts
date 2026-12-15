@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const READ_MORE_LINK = /^Читать дальше/;
 const SHOW_MORE = "Показать ещё";
 const PAGE_SIZE = 12;
 const TOTAL_POSTS = 100;
@@ -14,7 +13,7 @@ test.describe("show more", () => {
     // About 8 sequential Server Actions hit the real upstream API.
     test.slow();
     await page.goto("/");
-    const cards = page.getByRole("link", { name: READ_MORE_LINK });
+    const cards = page.getByRole("heading", { level: 2 }).getByRole("link");
     const showMore = page.getByRole("button", { name: SHOW_MORE });
 
     await expect(cards).toHaveCount(PAGE_SIZE);
