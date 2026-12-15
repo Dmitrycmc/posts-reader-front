@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Heading } from "@/components/heading";
+import { PageContainer } from "@/components/page-container";
 import { buttonVariants } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import { getLocale } from "@/lib/get-locale";
@@ -8,16 +10,16 @@ export default async function NotFound() {
   const messages = getMessages(await getLocale());
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
-      <h1 className="mb-2 text-xl sm:text-2xl font-semibold">
+    <PageContainer>
+      <Heading level={1} className="mb-2">
         {messages.notFound.title}
-      </h1>
+      </Heading>
       <p className="mb-4 text-muted-foreground sm:mb-6">
         {messages.notFound.message}
       </p>
       <Link href={routes.home()} className={buttonVariants()}>
         {messages.notFound.homeLink}
       </Link>
-    </main>
+    </PageContainer>
   );
 }

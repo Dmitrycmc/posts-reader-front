@@ -1,4 +1,6 @@
 import { loadMorePosts } from "@/app/actions/posts";
+import { Heading } from "@/components/heading";
+import { PageContainer } from "@/components/page-container";
 import { PostsList } from "@/components/posts-list";
 import { getAuthorNames } from "@/lib/get-author-names";
 import { getLocale } from "@/lib/get-locale";
@@ -16,15 +18,15 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
-      <h1 className="mb-4 text-xl sm:text-2xl sm:mb-6 font-semibold">
+    <PageContainer>
+      <Heading level={1} className="mb-4 sm:mb-6">
         {messages.posts.heading}
-      </h1>
+      </Heading>
       <PostsList
         initialPosts={posts}
         initialHasMore={hasMore}
         authorNames={authorNames}
       />
-    </main>
+    </PageContainer>
   );
 }

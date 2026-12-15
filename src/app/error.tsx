@@ -1,19 +1,21 @@
 "use client";
 
+import { Heading } from "@/components/heading";
 import { useMessages } from "@/components/locale-provider";
+import { PageContainer } from "@/components/page-container";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const messages = useMessages();
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
-      <h1 className="mb-2 text-xl sm:text-2xl font-semibold">
+    <PageContainer>
+      <Heading level={1} className="mb-2">
         {messages.error.title}
-      </h1>
+      </Heading>
       <p role="alert" className="mb-4 text-muted-foreground sm:mb-6">
         {messages.error.message}
       </p>
       <Button onClick={() => retry()}>{messages.error.retryButton}</Button>
-    </main>
+    </PageContainer>
   );
 }

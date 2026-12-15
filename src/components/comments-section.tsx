@@ -10,6 +10,7 @@ import {
 import { submitComment, type SubmitCommentState } from "@/app/actions/comments";
 import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
+import { Heading } from "@/components/heading";
 import { useMessages } from "@/components/locale-provider";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { appendSavedComment, readSavedComments } from "@/lib/saved-comments";
@@ -116,9 +117,7 @@ export function CommentsSection({
       {/* Tinted, so the form stands apart from the comment cards below. */}
       <Card className="bg-primary/5 ring-primary/20 [--card-spacing:--spacing(3)] sm:[--card-spacing:--spacing(4)] [&_input]:bg-background [&_textarea]:bg-background">
         <CardHeader>
-          <h2 className="text-lg sm:text-xl font-semibold">
-            {messages.commentForm.heading}
-          </h2>
+          <Heading level={2}>{messages.commentForm.heading}</Heading>
         </CardHeader>
         <CardContent>
           <CommentForm

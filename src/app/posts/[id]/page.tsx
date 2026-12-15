@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/back-link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Heading } from "@/components/heading";
+import { PageContainer } from "@/components/page-container";
 import { buttonVariants } from "@/components/ui/button";
 import { getAuthorNames } from "@/lib/get-author-names";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
@@ -33,7 +35,7 @@ export default async function PostPage({
   const authorName = (await getAuthorNames())[post.userId];
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
+    <PageContainer>
       <div className="mb-4 flex items-center gap-3">
         <BackLink href={routes.home()} label={messages.post.back} />
         <Breadcrumbs
@@ -45,9 +47,9 @@ export default async function PostPage({
         />
       </div>
       <div className="mb-4">
-        <h1 className="text-xl sm:text-2xl font-semibold break-words">
+        <Heading level={1} className="break-words">
           {post.title}
-        </h1>
+        </Heading>
         {authorName && (
           <p className="mt-2 text-sm text-muted-foreground">
             {messages.post.author(authorName)}
@@ -64,6 +66,6 @@ export default async function PostPage({
         <MessageCircleIcon data-icon="inline-start" aria-hidden="true" />
         {messages.post.commentsLink}
       </Link>
-    </main>
+    </PageContainer>
   );
 }

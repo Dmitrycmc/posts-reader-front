@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/back-link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CommentsSection } from "@/components/comments-section";
+import { Heading } from "@/components/heading";
+import { PageContainer } from "@/components/page-container";
 import { getComments } from "@/lib/api/comments";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
 import { getLocale } from "@/lib/get-locale";
@@ -34,7 +36,7 @@ export default async function CommentsPage({
   const comments = await getComments(post.id);
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
+    <PageContainer>
       <div className="mb-4 flex items-center gap-3">
         <BackLink
           href={routes.post(post.id)}
@@ -50,11 +52,11 @@ export default async function CommentsPage({
         />
       </div>
       <div className="mb-4 sm:mb-6">
-        <h1 className="mb-2 text-xl sm:text-2xl font-semibold">
+        <Heading level={1} className="mb-2">
           {messages.comments.heading}
-        </h1>
+        </Heading>
       </div>
       <CommentsSection postId={post.id} initialComments={comments} />
-    </main>
+    </PageContainer>
   );
 }
