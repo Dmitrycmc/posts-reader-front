@@ -1,8 +1,10 @@
 "use server";
 
 import { postComment } from "@/lib/api/comments";
-import { commentFormSchema } from "@/lib/api/comments/form-schema";
+import { createCommentFormSchema } from "@/lib/api/comments/form-schema";
+import { getLocale } from "@/lib/get-locale";
 import { MIN_POST_ID } from "@/lib/post-id";
+import { DEFAULT_LOCALE, getMessages, type Locale } from "@/messages";
 import type { Comment, NewComment } from "@/types/api";
 import { firstFieldErrors } from "@/utils/first-field-errors";
 import { readFormText } from "@/utils/read-form-text";
@@ -29,7 +31,14 @@ export async function submitComment(
     return { status: "failed", values };
   }
 
-  const parsed = commentFormSchema.safeParse(values);
+  let locale: Locale = DEFAULT_LOCALE;
+  try {
+    locale = await getLocale();
+  } catch {
+    // `cookies()` throws outside a request scope; keep the default locale.
+  }
+
+  const parsed = createCommentFormSchema(getMessages(locale)).safeParse(values);
   if (!parsed.success) {
     return {
       status: "invalid",
