@@ -3,9 +3,21 @@ import type { NextConfig } from "next";
 // No route matches this path, so anything rewritten to it gets the 404 page.
 const NOT_FOUND_PATH = "/_not-found-internal";
 
+// No Content-Security-Policy: Next.js needs a separate script setup for it.
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -13,6 +25,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
   // The public URL format is also defined in src/lib/routes.ts; the two must be
   // kept in sync by hand. The id is validated in code (parsePostId), so the
