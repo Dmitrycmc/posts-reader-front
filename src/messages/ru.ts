@@ -11,6 +11,10 @@ export const ru = {
     loading: "Загрузка…",
     loadError: "Не удалось загрузить посты. Попробуйте ещё раз.",
   },
+  breadcrumbs: {
+    navLabel: "Навигационная цепочка",
+    home: "Главная",
+  },
   post: {
     commentsLink: "Комментарии",
     back: "Назад",

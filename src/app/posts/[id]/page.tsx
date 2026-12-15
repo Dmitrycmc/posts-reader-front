@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/back-link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 import { getAuthorNames } from "@/lib/get-author-names";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
@@ -31,6 +32,13 @@ export default async function PostPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
+      <Breadcrumbs
+        ariaLabel={ru.breadcrumbs.navLabel}
+        items={[
+          { label: ru.breadcrumbs.home, href: routes.home() },
+          { label: post.title, truncate: true },
+        ]}
+      />
       <div className="mb-4 flex items-start gap-3">
         <BackLink href={routes.home()} label={ru.post.back} />
         <div className="min-w-0">
