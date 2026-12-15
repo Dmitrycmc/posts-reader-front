@@ -9,3 +9,5 @@ PLAN.md
 CLAUDE.md
 AGENTS.md
 next-env.d.ts
+playwright-report
+test-results
