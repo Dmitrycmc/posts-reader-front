@@ -17,7 +17,7 @@ const DICTIONARIES: Record<Locale, Messages> = {
   [LOCALE_EN]: en,
 };
 
-const isLocale = (value: string): value is Locale =>
+export const isLocale = (value: string): value is Locale =>
   Object.hasOwn(DICTIONARIES, value);
 
 export const getMessages = (locale: string | undefined): Messages =>

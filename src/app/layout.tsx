@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { routes } from "@/lib/routes";
-import { ru } from "@/messages/ru";
+import { LocaleProvider } from "@/components/locale-provider";
+import { getLocale } from "@/lib/get-locale";
+import { getMessages } from "@/messages";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,18 +17,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: ru.site.title,
-    template: `%s | ${ru.site.title}`,
-  },
-  description: ru.site.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = getMessages(await getLocale());
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+  return {
+    title: {
+      default: site.title,
+      template: `%s | ${site.title}`,
+    },
+    description: site.description,
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale = await getLocale();
+  const messages = getMessages(locale);
+
   return (
     <html
-      lang="ru"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -36,11 +45,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               href={routes.home()}
               className="font-semibold hover:underline"
             >
-              {ru.site.homeLink}
+              {messages.site.homeLink}
             </Link>
           </div>
         </header>
-        {children}
+        <LocaleProvider locale={locale}>{children}</LocaleProvider>
       </body>
     </html>
   );
