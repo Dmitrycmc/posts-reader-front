@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { LOADING, SHOW_MORE } from "./labels";
 
-const SHOW_MORE = "Показать ещё";
 const PAGE_SIZE = 12;
 const TOTAL_POSTS = 100;
 // Upstream has 100 posts: 9 pages of 12 cover them; one spare click of slack.
@@ -29,9 +29,7 @@ test.describe("show more", () => {
       await showMore.click();
       await expect(cards).not.toHaveCount(before);
       // Wait for the pending state to end before checking the button again.
-      await expect(page.getByRole("button", { name: "Загрузка…" })).toHaveCount(
-        0,
-      );
+      await expect(page.getByRole("button", { name: LOADING })).toHaveCount(0);
     }
 
     await expect(showMore).toHaveCount(0);

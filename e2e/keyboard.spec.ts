@@ -1,4 +1,16 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {
+  ADDED_STATUS,
+  BODY_LABEL,
+  BREADCRUMBS_LABEL,
+  COMMENTS_LINK,
+  EMAIL_LABEL,
+  HOME_LINK,
+  NAME_LABEL,
+  REQUIRED_ERROR,
+  SUBMIT,
+  SWITCHER_LABEL,
+} from "./labels";
 
 const POST_PATH = "/post-1";
 const COMMENTS_PATH = "/post-1-comments";
@@ -6,18 +18,13 @@ const POST_URL = /\/post-1$/;
 const COMMENTS_URL = /\/post-1-comments$/;
 const POST_TITLE =
   "sunt aut facere repellat provident occaecati excepturi optio reprehenderit";
-const HOME_LINK = "На главную";
-const SWITCHER_LABEL = "Язык";
+// Pinned as literals: the accessibility snapshots must not follow the dictionary.
+const SNAPSHOT_HOME_LINK = "На главную";
+const SNAPSHOT_SWITCHER_LABEL = "Язык";
+const SNAPSHOT_BREADCRUMBS_LABEL = "Навигационная цепочка";
+const SNAPSHOT_BREADCRUMB_HOME = "Главная";
 const RU = "RU";
 const EN = "EN";
-const COMMENTS_LINK = "Комментарии";
-const BREADCRUMBS_LABEL = "Навигационная цепочка";
-const NAME_LABEL = "Имя";
-const EMAIL_LABEL = "Email";
-const BODY_LABEL = "Комментарий";
-const SUBMIT = "Отправить";
-const REQUIRED_ERROR = "Заполните поле";
-const ADDED_STATUS = /^Комментарий добавлен\. Всего комментариев: \d+$/;
 const NAME = "Keyboard Tester";
 const EMAIL = "keyboard@example.com";
 const BODY = "Keyboard only comment body";
@@ -26,7 +33,6 @@ const NO_RING = "none";
 // buttons, the back link, the breadcrumb links, then the three form fields and
 // the submit button. The bound leaves margin and stays finite.
 const MAX_TABS_TO_REACH = 15;
-const BREADCRUMB_HOME = "Главная";
 // The DOM text is lowercase; CSS `text-transform` shows the buttons uppercase.
 const RU_NAME = "ru";
 const EN_NAME = "en";
@@ -144,19 +150,19 @@ test.describe("accessibility tree", () => {
 
     await expect(page.getByRole("banner")).toMatchAriaSnapshot(`
       - banner:
-        - link "${HOME_LINK}":
+        - link "${SNAPSHOT_HOME_LINK}":
           - /url: /
-        - group "${SWITCHER_LABEL}":
+        - group "${SNAPSHOT_SWITCHER_LABEL}":
           - button "${RU_NAME}"
           - button "${EN_NAME}"
     `);
 
     await expect(page.getByRole("navigation", { name: BREADCRUMBS_LABEL }))
       .toMatchAriaSnapshot(`
-      - navigation "${BREADCRUMBS_LABEL}":
+      - navigation "${SNAPSHOT_BREADCRUMBS_LABEL}":
         - list:
           - listitem:
-            - link "${BREADCRUMB_HOME}":
+            - link "${SNAPSHOT_BREADCRUMB_HOME}":
               - /url: /
           - listitem: ${POST_TITLE}
     `);

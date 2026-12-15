@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
+import {
+  BACK_FROM_POST,
+  BACK_TO_POST,
+  BREADCRUMB_HOME,
+  BREADCRUMBS_LABEL,
+  COMMENTS_HEADING,
+  COMMENTS_LINK,
+  HOME_HEADING,
+} from "./labels";
 
 const POST_TITLE =
   "sunt aut facere repellat provident occaecati excepturi optio reprehenderit";
-const HOME_HEADING = "Посты";
-const COMMENTS_HEADING = "Комментарии";
-const BREADCRUMBS_LABEL = "Навигационная цепочка";
-const BREADCRUMB_HOME = "Главная";
-const BACK_FROM_POST = "Назад";
-const BACK_TO_POST = "К посту";
 const POST_URL = /\/post-1$/;
 const COMMENTS_URL = /\/post-1-comments$/;
 const HOME_URL = /\/$/;
@@ -26,7 +29,7 @@ test.describe("reading flow", () => {
     await expect(page).toHaveURL(POST_URL);
     await expect(page.getByRole("heading", heading1(POST_TITLE))).toBeVisible();
 
-    await page.getByRole("link", { name: COMMENTS_HEADING }).click();
+    await page.getByRole("link", { name: COMMENTS_LINK }).click();
     await expect(page).toHaveURL(COMMENTS_URL);
     await expect(
       page.getByRole("heading", heading1(COMMENTS_HEADING)),

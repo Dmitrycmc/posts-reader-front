@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { COMMENTS_HEADING, HOME_HEADING } from "./labels";
 
 const POST_ID = 1;
 const POST_TITLE =
   "sunt aut facere repellat provident occaecati excepturi optio reprehenderit";
-const HOME_HEADING = "Посты";
-const COMMENTS_HEADING = "Комментарии";
 const HTTP_OK = 200;
 const HTTP_NOT_FOUND = 404;
 

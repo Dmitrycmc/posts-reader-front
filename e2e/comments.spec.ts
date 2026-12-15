@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
+import {
+  ADDED_STATUS,
+  BODY_LABEL,
+  EMAIL_LABEL,
+  NAME_LABEL,
+  REQUIRED_ERROR,
+  SUBMIT,
+} from "./labels";
 
 const POST_PATH = "/post-1-comments";
 const OTHER_POST_PATH = "/post-2-comments";
-const NAME_LABEL = "Имя";
-const EMAIL_LABEL = "Email";
-const BODY_LABEL = "Комментарий";
-const SUBMIT = "Отправить";
-const REQUIRED_ERROR = "Заполните поле";
 const REQUIRED_FIELDS_COUNT = 3;
-const ADDED_STATUS = /^Комментарий добавлен\. Всего комментариев: \d+$/;
 
 const NAME = "E2E Tester";
 const EMAIL = "e2e@example.com";

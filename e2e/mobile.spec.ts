@@ -1,13 +1,15 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {
+  BACK_FROM_POST,
+  BACK_TO_POST,
+  COMMENTS_LINK,
+  HOME_LINK,
+  SUBMIT,
+} from "./labels";
 
 const POST_PATH = "/post-1";
 const COMMENTS_PATH = "/post-1-comments";
 const HOME_PATH = "/";
-const HOME_LINK = "На главную";
-const COMMENTS_LINK = "Комментарии";
-const SUBMIT = "Отправить";
-const BACK_TO_HOME = "Назад";
-const BACK_TO_POST = "К посту";
 
 const MOBILE_VIEWPORT = { width: 375, height: 812 };
 const DESKTOP_VIEWPORT = { width: 1280, height: 800 };
@@ -107,7 +109,7 @@ test.describe("mobile layout", () => {
     await page.goto(POST_PATH);
     await expect(page.getByRole("main")).toBeVisible();
     const backToHome = page.getByRole("link", {
-      name: BACK_TO_HOME,
+      name: BACK_FROM_POST,
       includeHidden: true,
     });
     await expect(backToHome).toHaveCount(1);
@@ -161,7 +163,9 @@ test.describe("desktop layout", () => {
 
   test("the back link is visible", async ({ page }) => {
     await page.goto(POST_PATH);
-    await expect(page.getByRole("link", { name: BACK_TO_HOME })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: BACK_FROM_POST }),
+    ).toBeVisible();
 
     await page.goto(COMMENTS_PATH);
     await expect(page.getByRole("link", { name: BACK_TO_POST })).toBeVisible();
