@@ -1,18 +1,37 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import {
+  startTransition,
+  useActionState,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { submitComment, type SubmitCommentState } from "@/app/actions/comments";
 import { CommentForm } from "@/components/comment-form";
 import { CommentList } from "@/components/comment-list";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { appendSavedComment, readSavedComments } from "@/lib/saved-comments";
 import { ru } from "@/messages/ru";
 import type { Comment } from "@/types/api";
+import { getLocalStorage } from "@/utils/get-local-storage";
 import { nextId } from "@/utils/next-id";
+import { noop } from "@/utils/noop";
 import { readFormText } from "@/utils/read-form-text";
 import { sortByIdDescending } from "@/utils/sort-by-id-descending";
 
 const IDLE_STATE: SubmitCommentState = { status: "idle" };
+const NO_COMMENTS: Comment[] = [];
+
+// Saved comments change only through this component, so nothing to listen to.
+function subscribeToNothing() {
+  return noop;
+}
+
+function readStoredComments(postId: number): Comment[] {
+  const storage = getLocalStorage();
+  return storage ? readSavedComments(storage, postId) : NO_COMMENTS;
+}
 
 type CommentsSectionProps = {
   postId: number;
@@ -24,6 +43,18 @@ export function CommentsSection({
   initialComments,
 }: CommentsSectionProps) {
   const [addedComments, setAddedComments] = useState<Comment[]>([]);
+
+  // Read once per mount: comments added later are in `addedComments`.
+  const [getSavedSnapshot] = useState(() => {
+    let snapshot: Comment[] | undefined;
+    return () => (snapshot ??= readStoredComments(postId));
+  });
+  // The server snapshot is also used for hydration, so the markup matches.
+  const savedComments = useSyncExternalStore(
+    subscribeToNothing,
+    getSavedSnapshot,
+    () => NO_COMMENTS,
+  );
 
   // A client function, not `submitComment.bind(null, postId)`: with the bound
   // Server Action, a POST without JavaScript hangs the Next 16.5.1 server.
@@ -48,13 +79,23 @@ export function CommentsSection({
       };
     }
     if (result.status === "success") {
+      // The API answers every POST with the same id, so assign our own. The
+      // storage is read again: another tab may have saved comments since mount.
+      const id = nextId([
+        ...initialComments,
+        ...readStoredComments(postId),
+        ...savedComments,
+        ...addedComments,
+      ]);
+      const comment = { ...result.comment, id };
+      // Saved outside the state updater, which React may call twice.
+      const storage = getLocalStorage();
+      if (storage) {
+        appendSavedComment(storage, postId, comment);
+      }
       // State updates after an await must be wrapped in a new transition.
       startTransition(() => {
-        // The API answers every POST with the same id, so assign our own.
-        setAddedComments((current) => [
-          { ...result.comment, id: nextId([...initialComments, ...current]) },
-          ...current,
-        ]);
+        setAddedComments((current) => [comment, ...current]);
       });
     }
     return result;
@@ -63,7 +104,11 @@ export function CommentsSection({
   const [state, formAction, isPending] = useActionState(submit, IDLE_STATE);
 
   // Newest first: added comments are already in that order.
-  const comments = [...addedComments, ...sortByIdDescending(initialComments)];
+  const comments = [
+    ...addedComments,
+    ...sortByIdDescending(savedComments),
+    ...sortByIdDescending(initialComments),
+  ];
 
   return (
     <>
