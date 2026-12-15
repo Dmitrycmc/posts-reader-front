@@ -32,23 +32,23 @@ export default async function PostPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
-      <Breadcrumbs
-        ariaLabel={ru.breadcrumbs.navLabel}
-        items={[
-          { label: ru.breadcrumbs.home, href: routes.home() },
-          { label: post.title, truncate: true },
-        ]}
-      />
-      <div className="mb-4 flex items-start gap-3">
+      <div className="mb-4 flex items-center gap-3">
         <BackLink href={routes.home()} label={ru.post.back} />
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold break-words">{post.title}</h1>
-          {authorName && (
-            <p className="mt-2 text-sm text-muted-foreground">
-              {ru.post.author(authorName)}
-            </p>
-          )}
-        </div>
+        <Breadcrumbs
+          ariaLabel={ru.breadcrumbs.navLabel}
+          items={[
+            { label: ru.breadcrumbs.home, href: routes.home() },
+            { label: post.title, truncate: true },
+          ]}
+        />
+      </div>
+      <div className="mb-4">
+        <h1 className="text-2xl font-semibold break-words">{post.title}</h1>
+        {authorName && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {ru.post.author(authorName)}
+          </p>
+        )}
       </div>
       <p className="mb-6 break-words whitespace-pre-line">{post.body}</p>
       <Link href={routes.comments(post.id)} className={buttonVariants()}>

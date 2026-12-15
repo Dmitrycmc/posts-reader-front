@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BackLink } from "@/components/back-link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CommentsSection } from "@/components/comments-section";
 import { getComments } from "@/lib/api/comments";
 import { getPostOrNotFound } from "@/lib/get-post-or-not-found";
@@ -31,12 +32,19 @@ export default async function CommentsPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6">
-      <div className="mb-6 flex items-start gap-3">
+      <div className="mb-4 flex items-center gap-3">
         <BackLink href={routes.post(post.id)} label={ru.comments.backToPost} />
-        <div className="min-w-0">
-          <h1 className="mb-2 text-2xl font-semibold">{ru.comments.heading}</h1>
-          <p className="text-muted-foreground break-words">{post.title}</p>
-        </div>
+        <Breadcrumbs
+          ariaLabel={ru.breadcrumbs.navLabel}
+          items={[
+            { label: ru.breadcrumbs.home, href: routes.home() },
+            { label: post.title, href: routes.post(post.id), truncate: true },
+            { label: ru.comments.heading },
+          ]}
+        />
+      </div>
+      <div className="mb-6">
+        <h1 className="mb-2 text-2xl font-semibold">{ru.comments.heading}</h1>
       </div>
       <CommentsSection postId={post.id} initialComments={comments} />
     </main>
