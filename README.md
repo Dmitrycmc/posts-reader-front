@@ -22,7 +22,7 @@ Open http://localhost:3000.
 
 Checks: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`. A pre-commit hook runs all four, it does not run e2e.
 
-End-to-end tests (Playwright, Chromium): install the browser once with `pnpm exec playwright install chromium`, then run `pnpm e2e`. It builds the app, serves it on port 3100 and runs the tests from [`e2e/`](e2e/). The tests use the real JSONPlaceholder, so they fail without internet.
+End-to-end tests (Playwright, Chromium): install the browser once with `pnpm exec playwright install chromium`, then run `pnpm e2e`. It builds the app, serves it on port 3100 and runs the tests from [`e2e/`](e2e/). There are 26 tests in 7 spec files. UI labels in the specs come from the dictionary through [`e2e/labels.ts`](e2e/labels.ts) (the language and ARIA snapshot checks keep literals on purpose), locators are role based, there is no `data-testid`. The tests use the real JSONPlaceholder, so they fail without internet.
 
 No configuration is needed. The optional `API_BASE_URL` environment variable points the app at another API (default: `https://jsonplaceholder.typicode.com`).
 
@@ -80,8 +80,10 @@ The file-system router cannot express `/post-{id}` and `/post-{id}-comments`, so
 - Author names on the home cards and the post page, from `GET /users`. They are secondary: if the request fails, posts are shown without authors.
 - Comments are shown newest first (by largest `id`, the API has no dates), with the form above the list, so a submitted comment appears next to the form.
 - Form validation with zod: required fields, email format, length limits, errors under the fields.
-- Accessibility: a new comment is announced and focused, focus moves to the first invalid field.
-- Error and not-found pages, page titles for posts and comments, back links, responsive layout.
+- Error and not-found pages, page titles for posts and comments, back links.
+- Mobile (below the `sm` breakpoint, 640 px): the header home link becomes an icon-only link with an accessible name, the back link is hidden, the main buttons ("Комментарии", "Отправить") are full width, spacing is tighter, page and form headings are one step smaller. The header is sticky at all widths. Pinned by [`e2e/mobile.spec.ts`](e2e/mobile.spec.ts): home icon and touch size, no horizontal scroll, button widths, hidden back link, sticky header. Spacing and heading sizes are not covered by a test.
+- Accessibility: designed with semantics in mind, not checked by hand with a screen reader. Semantic landmarks and `lang` on `<html>`, accessible names for icon-only controls (home link, back link) and groups, a live region announces a new comment and the new comment receives focus, field errors are linked with `aria-invalid` and `aria-describedby` and focus moves to the first invalid field, visible keyboard focus (inset ring on the header home link, focus rings on controls), reading a post, opening its comments and submitting the form work with the keyboard alone (after Show More focus is lost, see Known limitations). Pinned by [`e2e/keyboard.spec.ts`](e2e/keyboard.spec.ts): tab order, keyboard-only reading and form flow, focus on the new comment, focus ring, accessibility tree of the header and breadcrumbs.
+- One accent color, an indigo-blue (oklch hue 265: `--primary` and `--ring` in [`globals.css`](src/app/globals.css)) and shared [`PageContainer`](src/components/page-container.tsx) and [`Heading`](src/components/heading.tsx) components for page layout and headings.
 - Comments submitted on the page are kept in `localStorage` ([`saved-comments.ts`](src/lib/saved-comments.ts)) and shown after a reload. They are visible in this browser only, broken records are skipped.
 - Breadcrumbs on the post and comments pages ([`Breadcrumbs`](src/components/breadcrumbs.tsx)), a long post title is truncated.
 - English interface: RU/EN switcher in the header ([`LocaleSwitcher`](src/components/locale-switcher.tsx)), the language is stored in the `locale` cookie for one year ([`setLocale`](src/app/actions/locale.ts)). URLs do not change, Russian is the default, form validation messages come in the chosen language. The switcher works without JavaScript.
@@ -94,6 +96,8 @@ The file-system router cannot express `/post-{id}` and `/post-{id}-comments`, so
 - Any well-formed email is accepted, nothing proves that it belongs to the author. A real service would confirm it with a code or a link, or through sign-in.
 - The comment form requires JavaScript. The standard `submitComment.bind(null, postId)` with `useActionState` would also work without it, but in Next 16.5.1 a no-JavaScript `POST` of such a bound action hangs the server at 100% CPU, so the form calls the action through a client function instead. The root cause inside Next.js or React was not investigated.
 - There is no Content-Security-Policy header: Next.js needs a separate script setup for it.
+- There is no manual check with a real screen reader (VoiceOver, NVDA) and no automated axe audit. After Show More keyboard focus is lost (see Possible improvements).
+- The language buttons have the accessible names "ru" and "en", so a screen reader spells them letter by letter. A full `aria-label` such as "Русский" / "English" is a possible improvement.
 - The e2e tests depend on the availability and unchanged data of the real API. Playwright retries a failed test twice, also locally.
 
 ## Possible improvements
@@ -104,4 +108,3 @@ The file-system router cannot express `/post-{id}` and `/post-{id}-comments`, so
 - Loading skeletons and streaming for the post and comments, if they can keep the 404 status of missing posts.
 - Dark theme, previous/next post navigation.
 - `docker-compose.yml`.
-- A shared page container component instead of the repeated `<main>` classes.
