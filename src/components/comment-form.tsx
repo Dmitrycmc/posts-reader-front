@@ -133,7 +133,11 @@ export function CommentForm({
             {messages.commentForm.submitError}
           </p>
         )}
-        <Button type="submit" loading={isPending} className="self-start">
+        <Button
+          type="submit"
+          loading={isPending}
+          className="w-full sm:w-auto sm:self-start"
+        >
           {isPending
             ? messages.commentForm.submitting
             : messages.commentForm.submit}

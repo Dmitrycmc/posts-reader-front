@@ -114,7 +114,7 @@ export function CommentsSection({
   return (
     <>
       {/* Tinted, so the form stands apart from the comment cards below. */}
-      <Card className="bg-muted/60 [&_input]:bg-background [&_textarea]:bg-background">
+      <Card className="bg-primary/5 ring-primary/20 [&_input]:bg-background [&_textarea]:bg-background">
         <CardHeader>
           <h2 className="text-xl font-semibold">
             {messages.commentForm.heading}

@@ -53,7 +53,10 @@ export default async function PostPage({
         )}
       </div>
       <p className="mb-6 break-words whitespace-pre-line">{post.body}</p>
-      <Link href={routes.comments(post.id)} className={buttonVariants()}>
+      <Link
+        href={routes.comments(post.id)}
+        className={buttonVariants({ className: "w-full sm:w-auto" })}
+      >
         <MessageCircleIcon data-icon="inline-start" aria-hidden="true" />
         {messages.post.commentsLink}
       </Link>

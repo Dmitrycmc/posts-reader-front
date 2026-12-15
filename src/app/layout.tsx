@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { HomeIcon } from "lucide-react";
 import Link from "next/link";
 import { routes } from "@/lib/routes";
 import { LocaleProvider } from "@/components/locale-provider";
@@ -41,17 +42,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <header className="border-b-2 border-primary">
-          <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <div className="mx-auto flex w-full max-w-3xl h-14 items-center justify-between gap-4 px-4 sm:px-6">
             <Link
               href={routes.home()}
-              className="-ml-2 rounded-md px-2 py-1 font-semibold transition-colors motion-reduce:transition-none hover:bg-primary/10"
+              aria-label={messages.site.homeLink}
+              title={messages.site.homeLink}
+              className="-ml-3 flex w-11 items-center justify-center self-stretch font-semibold transition-colors motion-reduce:transition-none hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring focus-visible:bg-primary/10 sm:w-auto sm:px-3"
             >
-              {messages.site.homeLink}
+              <HomeIcon className="size-5 sm:hidden" aria-hidden="true" />
+              <span className="hidden sm:inline">{messages.site.homeLink}</span>
             </Link>
-            <LocaleSwitcher
-              locale={locale}
-              label={messages.localeSwitcher.label}
-            />
+            <div className="self-center">
+              <LocaleSwitcher
+                locale={locale}
+                label={messages.localeSwitcher.label}
+              />
+            </div>
           </div>
         </header>
         <LocaleProvider locale={locale}>{children}</LocaleProvider>

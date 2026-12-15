@@ -40,7 +40,7 @@ export function Breadcrumbs({
                   <span
                     aria-current="page"
                     title={item.label}
-                    className={`${textClass} text-foreground`}
+                    className={`${textClass} font-medium text-primary`}
                   >
                     {item.label}
                   </span>
