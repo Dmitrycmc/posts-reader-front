@@ -38,10 +38,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-pt-16 antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header className="border-b-2 border-primary">
+        <header className="sticky top-0 z-10 border-b-2 border-primary bg-background">
           <div className="mx-auto flex w-full max-w-3xl h-14 items-center justify-between gap-4 px-4 sm:px-6">
             <Link
               href={routes.home()}
